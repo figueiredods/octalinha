@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Privacidade na Octalinha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <main lang="pt">
+    <p><a href="index.html">Voltar</a> · <a href="#" data-ver="en" lang="en">English</a></p>
+    <h1>Privacidade</h1>
+    <p>A Octalinha é para maiores de 16 anos. Não recolhe informação pessoal: não pede registo, nome, e-mail, contactos nem localização, e não usa identificadores do aparelho nem de publicidade.</p>
+    <h2>O que fica no teu dispositivo</h2>
+    <p>A partida em curso, o recorde, as tuas opções e quantas vezes cada anúncio apareceu. Apagas tudo ao limpar os dados do site ou ao desinstalar a app.</p>
+    <h2>Estatísticas anónimas</h2>
+    <p>Só são enviadas se aceitares. Podes mudar de ideias a qualquer momento em Menu &gt; Opções, e o jogo funciona da mesma forma. Incluem o nível, os pontos, o número de jogadas e de linhas, o tempo de jogo, os anúncios mostrados, o tipo de aparelho (web, Android ou iOS) e o dia. Um número aleatório junta os dados de uma única abertura do jogo e muda na seguinte.</p>
+    <p>Servem apenas para conhecer e melhorar o jogo, incluindo saber que anúncios aparecem e quantas vezes. São guardadas na Supabase, no máximo durante 24 meses, e depois apagadas. Como em qualquer ligação à Internet, o servidor recebe o teu endereço IP para responder; nós não o juntamos às estatísticas.</p>
+    <h2>Publicidade</h2>
+    <p>Os anúncios dentro do jogo estão identificados com "Publicidade". São escolhidos por rotação, sem usar dados sobre ti. O anúncio para libertar uma linha é sempre opcional.</p>
+    <h2>Contacto e direitos</h2>
+    <p>Responsável: Daniel Figueiredo<br>Contacto: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a></p>
+    <p>Escreve-nos para qualquer pergunta sobre privacidade ou para exercer os teus direitos. Como as estatísticas não te identificam, não conseguimos saber quais vieram do teu aparelho. Se nos escreveres, usamos o teu e-mail só para te responder.</p>
+    <p>Podes também apresentar queixa à autoridade de proteção de dados do teu país; em Portugal é a CNPD.</p>
+    <p>Última atualização: 24 de dezembro de 2026</p>
+  </main>
+  <main lang="en" hidden>
+    <p><a href="index.html">Back</a> · <a href="#" data-ver="pt" lang="pt">Português</a></p>
+    <h1>Privacy</h1>
+    <p>Octalinha is for ages 16 and over. It does not collect personal information: it does not ask for registration, name, email, contacts, or location, and it does not use device or advertising identifiers.</p>
+    <h2>What stays on your device</h2>
+    <p>Your current game, your record, your options and how many times each ad appeared. You can delete everything by clearing the site data or uninstalling the app.</p>
+    <h2>Anonymous statistics</h2>
+    <p>They are only sent if you accept. You can change your mind at any time in Menu &gt; Options, and the game works just the same. They include the level, points, number of moves and lines, playing time, ads shown, type of device (web, Android, or iOS) and the day. A random number links the data from a single opening of the game and changes the next time.</p>
+    <p>They are only used to understand and improve the game, including knowing which ads appear and how often. They are stored on Supabase for up to 24 months and then deleted. As with any Internet connection, the server receives your IP address in order to reply; we do not add it to the statistics.</p>
+    <h2>Advertising</h2>
+    <p>Ads inside the game are labelled "Advertisement". They are chosen by rotation, without using data about you. The ad to clear a line is always optional.</p>
+    <h2>Contact and rights</h2>
+    <p>Data controller: Daniel Figueiredo<br>Contact: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a></p>
+    <p>Write to us with any question about privacy or to exercise your rights. As the statistics do not identify you, we cannot tell which ones came from your device. If you write to us, we only use your email to reply to you.</p>
+    <p>You can also file a complaint with the data protection authority in your country; in Portugal it is the CNPD.</p>
+    <p>Last updated: December 24, 2026</p>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    // Mostra a versão no idioma do jogo; os botões trocam só esta página.
+    function mostrar(l) {
+      document.querySelectorAll('main').forEach(m => { m.hidden = m.lang !== l; });
+      document.documentElement.lang = l; document.title = l === 'en' ? 'Privacy in Octalinha' : 'Privacidade na Octalinha'; scrollTo(0, 0);
+    }
+    document.querySelectorAll('[data-ver]').forEach(b => { b.onclick = e => { e.preventDefault(); mostrar(b.dataset.ver); }; });
+    mostrar(OL.i18n.lang());
+  </script>
+</body>
+</html>
