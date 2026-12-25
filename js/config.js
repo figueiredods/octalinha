@@ -2,28 +2,61 @@
 (function (g) {
   'use strict';
   const config = {
-    VERSION: '1.5.0',
+    VERSION: '1.8.0',
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
-     * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o de origem.
+     * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
+     * `points`: multiplica os pontos. Com estes valores, os quatro dão pontos parecidos por jogada (medido em tests/simulacao.js).
+     * Valores próprios de cada um, do nível 1 ao 6 (mais difícil: menos `echo`, mais `big`, mais `fill` e `refill`):
+     * `echo` = parte das peças novas que repete uma cor já presente no tabuleiro; `big` = peso das peças de 4 octógonos;
+     * `fill` = parte do tabuleiro ocupada no começo; `refill` = depois de uma linha, com esta parte (ou menos) ocupada,
+     * entram octógonos novos até `fill`.
      */
     BOARDS: [
-      { id: 'quadrado', rows: ['########', '########', '########', '########', '########', '########', '########', '########'] },
-      { id: 'octogono', rows: ['...####...', '.########.', '.########.', '##########', '##########', '##########', '##########', '.########.', '.########.', '...####...'] },
-      { id: 'trevo', rows: ['.###.###.', '####.####', '#########', '#########', '..##.##..', '#########', '#########', '####.####', '.###.###.'] },
-      { id: 'ampulheta', rows: ['#########', '#########', '#########', '.#######.', '..#####..', '.#######.', '#########', '#########', '#########'] },
+      { id: 'octogono', points: 1,
+        echo: [0, 0, 0, 0, 0.3, 0.5], big: [2, 2, 2, 2, 1.5, 1], fill: [0.48, 0.37, 0.3, 0.25, 0.25, 0.25], refill: [0.42, 0.31, 0.2, 0.15, 0.15, 0.15],
+        rows: ['...####...', '.########.', '.########.', '##########', '##########', '##########', '##########', '.########.', '.########.', '...####...'] },
+      { id: 'quadrado', points: 1.1, mutant: true,
+        echo: [0.6, 0.3, 0.6, 0.8, 0.9, 0.9], big: [1, 1.5, 1, 1, 0.7, 0.3], fill: [0.35, 0.25, 0.25, 0.25, 0.25, 0.25], refill: [0.25, 0.15, 0.15, 0.15, 0.15, 0.15],
+        rows: ['########', '########', '########', '########', '########', '########', '########', '########'] },
+      { id: 'trevo', points: 1.25,
+        echo: [0.3, 0.3, 0.7, 0.9, 0.9, 0.9], big: [1.5, 1.5, 1, 1, 0.7, 0.3], fill: [0.35, 0.25, 0.25, 0.25, 0.25, 0.25], refill: [0.22, 0.15, 0.15, 0.15, 0.15, 0.15],
+        rows: ['.###.###.', '####.####', '#########', '#########', '..##.##..', '#########', '#########', '####.####', '.###.###.'] },
+      { id: 'ampulheta', points: 1.15,
+        echo: [0.3, 0.3, 0.4, 0.7, 0.9, 0.9], big: [1.5, 1.5, 1.5, 1, 0.8, 0.5], fill: [0.4, 0.3, 0.25, 0.25, 0.25, 0.25], refill: [0.32, 0.22, 0.15, 0.15, 0.15, 0.15],
+        rows: ['#########', '#########', '#########', '.#######.', '..#####..', '.#######.', '#########', '#########', '#########'] },
     ],
+    /**
+     * Tabuleiros com `mutant`: fases internas. Uma fase acaba com `lines` linhas feitas e sem obstáculos; o tabuleiro muda e entra a
+     * formação seguinte de `stages` ('1' = obstáculo com fissuras, sai com um golpe; '2' = inteiro, precisa de dois). Acabada a lista,
+     * recomeça só com inteiros. Cada linha dá um golpe nos obstáculos que lhe tocam; com SWEEP_LINE, em todos.
+     * Desafio, à vez: `taskLines` linhas da cor pedida, ou uma das `forms` com octógonos da mesma cor. Dá uma peça explosiva,
+     * guardada fora das 3 peças; no máximo `keep` de cada vez.
+     * `points`: por golpe e por octógono rebentado.
+     */
+    MUTATION: {
+      lines: 3, taskLines: 2, points: 10, keep: 1,
+      forms: [['.#.', '###', '.#.'], ['#..', '#..', '###'], ['###', '.#.', '.#.'], ['#.#', '.#.', '#.#'], ['#.#', '###'], ['.##', '##.', '#..']],
+      stages: [
+        ['1......1', '........', '........', '........', '........', '........', '........', '1......1'],
+        ['........', '........', '........', '...11...', '...11...', '........', '........', '........'],
+        ['11....11', '1......1', '........', '........', '........', '........', '1......1', '11....11'],
+        ['........', '........', '...11...', '..1..1..', '..1..1..', '...11...', '........', '........'],
+        ['2......2', '........', '........', '...11...', '...11...', '........', '........', '2......2'],
+        ['........', '........', '...11...', '..1221..', '..1221..', '...11...', '........', '........'],
+        ['21....12', '1......1', '........', '........', '........', '........', '1......1', '21....12'],
+        ['........', '........', '...22...', '..2..2..', '..2..2..', '...22...', '........', '........'],
+      ],
+    },
     LINE_MIN: 5,           // octógonos seguidos da mesma cor que formam uma linha (ver tests/simulacao.js)
-    START_FILL: 0.25,      // parte do tabuleiro já ocupada quando o jogo começa (16 octógonos no quadrado)
-    ECHO: 0.6,             // parte das peças novas que repete uma cor já presente no tabuleiro (medido em tests/simulacao.js)
     TRAY: 3,               // peças disponíveis em simultâneo
-    MAX_BLOCKS: 3,         // à 3.ª vez sem jogadas o jogo acaba (antes disso, um anúncio liberta uma linha)
+    MAX_BLOCKS: 3,         // à 3.ª vez sem jogadas o jogo acaba (antes disso, um anúncio liberta uma linha); a segunda ajuda não conta (core.helpOnBlock)
     // Pontos
     POINTS_CELL: 10,       // por octógono numa linha horizontal ou vertical
     DIAGONAL_FACTOR: 1.2,  // a diagonal vale um pouco mais (+20%)
     TOUCH_LINE: 6,         // com esta linha saem também os octógonos da mesma cor que lhe tocam
     SWEEP_LINE: 7,         // com esta (ou maior) saem todos os da mesma cor no tabuleiro
-    // Níveis: a dificuldade vem apenas do número de cores.
+    // Níveis: a dificuldade vem do número de cores e das peças que saem, que cada tabuleiro afina com `echo` e `big` (ver BOARDS).
     // `goal` = pontos feitos dentro do nível para aparecer a proposta de subida.
     LEVELS: [
       { colors: 3, goal: 1000 },
@@ -42,6 +75,8 @@
     SYMBOL_HOLD_MS: 900,
     PLACEMENT_MS: 6500,    // duração do product placement junto aos pontos
     PLACEMENT_GAP_MS: 12000,
+    // Com avisos por ler, o Octávio aponta para o sino de tempos a tempos (ms, mais até metade ao acaso)
+    POINT_MS: 24000,
     // Octávio (ms sem pegar em peças)
     DROWSY_MS: 15000, SLEEP_MS: 24000,
     /**
@@ -60,35 +95,57 @@
      * origem escrita em assets/musica/LICENCAS.md. Nomes em i18n.js (m_id).
      */
     MUSIC: [
-      ...['luar', 'noturno', 'valsa', 'preludio', 'aria', 'manha', 'sinfonia'].map(id => ({ id, classic: true, file: `assets/musica/${id}.mp3` })),
+      ...['noturno', 'valsa', 'preludio', 'aria', 'manha', 'sinfonia', 'fantasia', 'figaro', 'gota', 'anitra', 'minuto', 'andante', 'montanha', 'postumo', 'cotovia', 'allegretto'].map(id => ({ id, classic: true, file: `assets/musica/${id}.mp3` })),
       { id: 'octalinha', file: 'assets/marca/octalinha-musica.mp3' },
     ],
     MUSIC_LEVEL: 0.35,
     /** Prémios: um dia conta com `minMs` de jogo ativo, com ligação à Internet. Um atestado por cada `certDays` dias jogados; cada um justifica um dia de falta. */
     DAILY: { minMs: 10 * 60000, certDays: 12, certMax: 2 },
     /**
-     * Roupas do Octávio, ganhas ao completar um dia com `streak` dias seguidos. As de época só nesse período:
-     * `from`/`to` = [mês, dia], ou `easter` = dias em relação à Páscoa. Desenho em outfits.js.
+     * Rondas dos prémios, iguais às do ranking: `dias` seguidos, contados a partir de `from` (uma segunda-feira, a mesma de
+     * supabase/ranking.sql). Quem está no ranking usa a duração que o servidor diz; os outros usam esta.
+     * No lançamento, com `ranking.lancar()`, passar para 7.
+     */
+    ROUND: { from: '2026-12-28', dias: 2 },
+    /**
+     * Roupas do Octávio. Com `streak` (as especiais): ganhas com esses dias seguidos, em que o atestado conta. As de época: jogar
+     * mesmo todos os dias de uma ronda (ROUND) que acabe na época; um dia com atestado perde a roupa dessa ronda. Época:
+     * Pelo menos uma por cada dia do ano (verificado em tests/rewards.test.js). `from`/`to` = [mês, dia], ou `easter` = dias em relação à Páscoa. Desenho em outfits.js.
      */
     OUTFITS: [
-      { id: 'natal', streak: 3, from: [12, 1], to: [12, 26] },
-      { id: 'anonovo', streak: 3, from: [12, 27], to: [1, 6] },
-      { id: 'carnaval', streak: 3, easter: [-54, -46] },
-      { id: 'pascoa', streak: 3, easter: [-14, 1] },
-      { id: 'praia', streak: 3, from: [7, 1], to: [8, 31] },
-      { id: 'halloween', streak: 3, from: [10, 15], to: [10, 31] },
+      { id: 'natal', from: [12, 1], to: [12, 26] },
+      { id: 'anonovo', from: [12, 27], to: [1, 6] },
+      { id: 'inverno', from: [1, 7], to: [1, 31] },
+      { id: 'namorados', from: [2, 1], to: [2, 14] },
+      { id: 'carnaval', easter: [-54, -46] },
+      { id: 'aviador', from: [2, 15], to: [3, 19] },
+      { id: 'primavera', from: [3, 20], to: [4, 30] },
+      { id: 'pascoa', easter: [-14, 1] },
+      { id: 'abelha', from: [5, 1], to: [5, 31] },
+      { id: 'arraial', from: [6, 1], to: [6, 30] },
+      { id: 'praia', from: [7, 1], to: [8, 31] },
+      { id: 'gelado', from: [8, 1], to: [8, 31] },
+      { id: 'escola', from: [9, 1], to: [9, 21] },
+      { id: 'outono', from: [9, 22], to: [10, 20] },
+      { id: 'halloween', from: [10, 15], to: [10, 31] },
+      { id: 'magusto', from: [11, 1], to: [11, 15] },
+      { id: 'chuva', from: [11, 16], to: [11, 30] },
       { id: 'marinheiro', streak: 7 },
       { id: 'pirata', streak: 14 },
       { id: 'coroa', streak: 30 },
     ],
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
     RANKING: { url: '', key: '' },
-    /** Com ranking: pontos enviados de `syncMs` em `syncMs` de jogo; sem resposta do servidor, nova tentativa a cada `retryMs`. */
-    ONLINE: { syncMs: 60000, retryMs: 15000 },
+    /**
+     * Com ranking: pontos enviados de `syncMs` em `syncMs` de jogo. Para todos, a jogar, pergunta-se ao servidor se há Internet:
+     * de `checkMs` em `checkMs` com pontos por confirmar, de `idleMs` em `idleMs` sem eles e de `retryMs` em `retryMs` sem ligação.
+     * `timeoutMs`: tempo máximo à espera da resposta.
+     */
+    ONLINE: { syncMs: 60000, checkMs: 10000, idleMs: 30000, retryMs: 15000, timeoutMs: 5000 },
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_150'],
+    NEWS: ['news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */
