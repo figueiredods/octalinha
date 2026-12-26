@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const config = {
-    VERSION: '1.8.1',
+    VERSION: '1.10.0',
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
@@ -135,7 +135,8 @@
       { id: 'coroa', streak: 30 },
     ],
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
-    RANKING: { url: '', key: '' },
+    RANKING: { url: 'https://sohqecxqskcsezcdzcrx.supabase.co/rest/v1/rpc/', key: 'sb_publishable_qUDxFgwVYhm-GcQxYwRMWg_GmfvolMh',
+      google: '1061784275181-duo4sa3047mr4en9iehhk5m8uqcdieaj.apps.googleusercontent.com' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
     /**
      * Com ranking: pontos enviados de `syncMs` em `syncMs` de jogo. Para todos, a jogar, pergunta-se ao servidor se há Internet:
      * de `checkMs` em `checkMs` com pontos por confirmar, de `idleMs` em `idleMs` sem eles e de `retryMs` em `retryMs` sem ligação.

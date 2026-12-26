@@ -46,6 +46,7 @@ li:nth-child(3)::before { background: #2fc653; }
 li:nth-child(4)::before { background: #e8455a; }
 dialog button { display: block; width: 100%; min-height: 48px; margin-top: 10px; border: 0; border-radius: 16px; font: inherit; font-weight: 600; color: inherit; background: #f3dcae; cursor: pointer; }
 dialog .main { min-height: 54px; font-size: 20px; background: #ffc42e; box-shadow: 0 4px 0 #d98d10; }
+dialog .danger { background: #b3261e; color: #fff; }
 dialog :disabled { opacity: .6; cursor: default; }
 .note { font-size: 14px; margin: 10px 0 0; text-align: center; color: #47646c; }
 fieldset { margin: 18px 0 8px; padding: 0; border: 0; }
@@ -96,8 +97,8 @@ input[type=text] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px s
   clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
 .badge.mensal { background: #2467c9; }
 .badge.anual { background: #8a3bb5; }
-#rankMsg:empty, #friendMsg:empty, #rankInfo:empty { display: none; }
-#rankMsg, #friendMsg { text-align: center; font-weight: 600; }
+#rankMsg:empty, #helloMsg:empty, #friendMsg:empty, #rankInfo:empty { display: none; }
+#rankMsg, #helloMsg, #friendMsg { text-align: center; font-weight: 600; }
 #rankInfo, #rankTime { white-space: pre-line; }
 #rankTime { margin: 0; text-align: center; font-weight: 600; }
 #rankTime:empty { display: none; }
