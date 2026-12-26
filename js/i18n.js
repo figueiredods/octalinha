@@ -79,7 +79,7 @@
       cupMine: 'O teu campeonato', cupOf: n => `Campeonato de ${n}`, cupFriends: 'Campeonato entre amigos', cupEnds: d => `Acaba no domingo, ${d}.`, cupOver: 'Acabou.', cupWon: (n, p) => `Acabou! Em primeiro lugar: ${n}, com ${p} pontos.`,
       waiting: n => `À espera de resposta: ${n}`, until: d => `Até ${d}`, cupMade: 'Campeonato criado. Convida os teus amigos!', inCup: 'Entraste no campeonato!', leaveCup: 'Sair do campeonato', leftCup: 'Saíste do campeonato.',
       nickNone: 'Não há nenhum jogador com essa alcunha.', nickSelf: 'Essa é a tua alcunha.', invRefused: 'Esse jogador não quer receber este convite.', invTwice: 'Esse jogador já está na lista ou já foi convidado.',
-      invOver: 'Esse convite ou campeonato já não está disponível.', invFull: 'Chegaste ao máximo: 100 amigos e 20 jogadores em cada campeonato.',
+      invOver: 'Esse convite ou campeonato já não está disponível.', invFull: 'Chegaste ao máximo: 100 amigos e 20 jogadores em cada campeonato.', invMany: 'Já fizeste muitos convites ou campeonatos hoje. Tenta amanhã.',
     },
     en: {
       loginOff: 'Google sign-in is not available yet. Try again later.',
@@ -153,7 +153,7 @@
       cupMine: 'Your championship', cupOf: n => `${n}’s championship`, cupFriends: 'Friends’ championship', cupEnds: d => `Ends on Sunday, ${d}.`, cupOver: 'It is over.', cupWon: (n, p) => `It is over! In first place: ${n}, with ${p} points.`,
       waiting: n => `Waiting for an answer: ${n}`, until: d => `Until ${d}`, cupMade: 'Championship created. Invite your friends!', inCup: 'You joined the championship!', leaveCup: 'Leave the championship', leftCup: 'You left the championship.',
       nickNone: 'There is no player with that nickname.', nickSelf: 'That is your own nickname.', invRefused: 'That player does not want to receive this invitation.', invTwice: 'That player is already on the list or has already been invited.',
-      invOver: 'That invitation or championship is no longer available.', invFull: 'You reached the limit: 100 friends and 20 players in each championship.',
+      invOver: 'That invitation or championship is no longer available.', invFull: 'You reached the limit: 100 friends and 20 players in each championship.', invMany: 'You have sent too many invitations or created too many championships today. Try again tomorrow.',
       // textos fixos do index.html
       board: 'Game board', menu: 'Menu', freeHint: 'Tap the line you want to clear', row: 'Horizontal', col: 'Vertical',
       pickLevel: 'Choose a level', help: 'How to play', options: 'Options', sound: 'Sounds', music: 'Music', track: 'Which music', vibration: 'Vibration',

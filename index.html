@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-pt="Octalinha: ajuda e contacto" data-en="Octalinha: help and contact">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>Octalinha: ajuda e contacto</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="assets/marca/octalinha-simbolo.svg">
@@ -10,11 +11,12 @@
 <body class="page">
   <main lang="pt">
     <p><a href="privacidade.html">Privacidade</a> · <a href="#" data-ver="en" lang="en">English</a></p>
-    <h1><img src="assets/marca/octalinha-logo.png" width="1130" height="300" alt="Octalinha" style="width: 260px; height: auto"></h1>
-    <p>Um puzzle de cores com quatro tabuleiros, sem tempo. Para maiores de 16 anos, em Android, iPhone e iPad.</p>
+    <h1><img src="assets/marca/octalinha-logo.png" width="1130" height="300" alt="Octalinha" class="logo"></h1>
+    <p>Um puzzle de cores com quatro tabuleiros, sem tempo. Para maiores de 16 anos, em Android, pelo Google Play.</p>
     <h2>Falar connosco</h2>
     <p>Dúvidas, problemas ou sugestões: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a>. Se algo falhou, diz-nos que aparelho usas e o que estavas a fazer.</p>
     <h2>Perguntas frequentes</h2>
+    <p><b>Onde posso jogar?</b><br>Em telemóveis e tablets Android, com o jogo instalado pelo Google Play. Num computador também tens de o instalar pelo Google Play, se a loja o mostrar como compatível: num Chromebook, pela Play Store; em Windows, pela app Google Play Games. Não há versão para jogar no browser.</p>
     <p><b>Como faço uma linha?</b><br>Junta 5 octógonos da mesma cor, na horizontal, vertical ou diagonal. Com 6 saem também os da mesma cor que tocam a linha. Com 7 saem todos os dessa cor.</p>
     <p><b>Como rodo uma peça?</b><br>Toca nela antes de a arrastar.</p>
     <p><b>Nenhuma peça cabe. E agora?</b><br>Podes ver um anúncio e libertar uma linha à tua escolha, ou começar um jogo novo. Se ficares outra vez sem jogadas antes de fazeres uma linha, outro anúncio liberta mais uma, sem contar. À 3.ª vez sem jogadas, o jogo acaba.</p>
@@ -31,11 +33,12 @@
   </main>
   <main lang="en" hidden>
     <p><a href="privacidade.html">Privacy</a> · <a href="#" data-ver="pt" lang="pt">Português</a></p>
-    <h1><img src="assets/marca/octalinha-logo.png" width="1130" height="300" alt="Octalinha" style="width: 260px; height: auto"></h1>
-    <p>A color puzzle with four boards and no timer. For ages 16 and up, on Android, iPhone, and iPad.</p>
+    <h1><img src="assets/marca/octalinha-logo.png" width="1130" height="300" alt="Octalinha" class="logo"></h1>
+    <p>A color puzzle with four boards and no timer. For ages 16 and up, on Android, from Google Play.</p>
     <h2>Contact us</h2>
     <p>Questions, problems, or suggestions: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a>. If something went wrong, tell us which device you use and what you were doing.</p>
     <h2>Frequently asked questions</h2>
+    <p><b>Where can I play?</b><br>On Android phones and tablets, with the game installed from Google Play. On a computer you also need to install it from Google Play, if the store lists it as compatible: on a Chromebook, through the Play Store; on Windows, through the Google Play Games app. There is no version to play in a browser.</p>
     <p><b>How do I make a line?</b><br>Line up 5 octagons of the same color horizontally, vertically, or diagonally. With 6, those of the same color touching the line go too. With 7, every one of that color goes.</p>
     <p><b>How do I rotate a piece?</b><br>Tap it before you drag it.</p>
     <p><b>No piece fits. Now what?</b><br>You can watch an ad and clear a line of your choice, or start a new game. If you run out of moves again before making a line, another ad clears one more, and it does not count. The 3rd time you run out of moves, the game ends.</p>
@@ -53,13 +56,6 @@
   <script src="js/config.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/i18n.js"></script>
-  <script>
-    function mostrar(l) {
-      document.querySelectorAll('main').forEach(m => { m.hidden = m.lang !== l; });
-      document.documentElement.lang = l; document.title = l === 'en' ? 'Octalinha: help and contact' : 'Octalinha: ajuda e contacto'; scrollTo(0, 0);
-    }
-    document.querySelectorAll('[data-ver]').forEach(b => { b.onclick = e => { e.preventDefault(); mostrar(b.dataset.ver); }; });
-    mostrar(OL.i18n.lang());
-  </script>
+  <script src="js/paginas.js"></script>
 </body>
 </html>

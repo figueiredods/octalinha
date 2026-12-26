@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const config = {
-    VERSION: '1.8.0',
+    VERSION: '1.8.1',
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
