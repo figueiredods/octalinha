@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const config = {
-    VERSION: '1.10.0',
+    VERSION: '1.11.0',
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
@@ -68,8 +68,7 @@
     ],
     // Letreiro (ms)
     LED_RECORD_MS: 6000,
-    LED_BRAND_MS: 3500,
-    ADS_PER_CAMPAIGN: 2,   // passagens no letreiro antes de mudar de marca
+    ADS_PER_CAMPAIGN: 2,   // apresentações no banner antes de mudar de marca
     // Símbolo da marca em partículas (ms). Fica sempre visível tempo suficiente para ser
     // reconhecido: abaixo de ~500 ms passaria a publicidade subliminar, que é proibida.
     SYMBOL_HOLD_MS: 900,
@@ -87,8 +86,19 @@
      * manter `testing: true` até publicar.
      */
     ADS: {
-      provider: 'casa', testing: true, houseMs: 6000,
+      provider: 'casa', testing: true, houseMs: 5000, // no lançamento, 15000 (plano de receitas)
       rewarded: { android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313' },
+      banner: { android: 'ca-app-pub-3940256099942544/6300978111', ios: 'ca-app-pub-3940256099942544/2934735716' },
+      bannerMs: 60000, // uma apresentação por minuto à vista; também é o mínimo da AdMob entre pedidos
+    },
+    /**
+     * Medidas do banner permanente, em dp: todas da AdMob. `column`: por cima do letreiro, a maior que couber na largura;
+     * `side`: com o ecrã na horizontal, um de cada lado do jogo, só da casa ou de contratos, nunca da AdMob; onde a largura não chega,
+     * encolhe até à moldura ter `sideMin`. `gap`: distância ao que está ao lado, para não haver toques por engano.
+     */
+    BANNER: {
+      column: [{ size: 'LEADERBOARD', w: 728, h: 90 }, { size: 'FULL_BANNER', w: 468, h: 60 }, { size: 'BANNER', w: 320, h: 50 }],
+      side: { w: 300, h: 250 }, sideMin: 160, gap: 14, sideGap: 28, minHeight: 520,
     },
     /**
      * Música de fundo. `classic`: entra na opção "Clássicas, à vez". Só gravações em domínio público ou CC0, com a
