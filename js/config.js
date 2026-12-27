@@ -2,11 +2,12 @@
 (function (g) {
   'use strict';
   const config = {
-    VERSION: '1.13.0',
+    VERSION: '1.14.1',
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
      * `points`: multiplica os pontos. Com estes valores, os quatro dão pontos parecidos por jogada (medido em tests/simulacao.js).
+     * A ordem dos `points` dá também a dificuldade mostrada no menu, de 1 a 4 Octávios (core.difficulty).
      * Valores próprios de cada um, do nível 1 ao 6 (mais difícil: menos `echo`, mais `big`, mais `fill` e `refill`):
      * `echo` = parte das peças novas que repete uma cor já presente no tabuleiro; `big` = peso das peças de 4 octógonos;
      * `fill` = parte do tabuleiro ocupada no começo; `refill` = depois de uma linha, com esta parte (ou menos) ocupada,
@@ -109,6 +110,8 @@
       { id: 'octalinha', file: 'assets/marca/octalinha-musica.mp3' },
     ],
     MUSIC_LEVEL: 0.35,
+    /** Música do modo herói, original e sintetizada em audio.js: volume e batidas por minuto no começo e no fim do tempo. */
+    TENSE: { level: 0.5, bpm: [104, 156] },
     /** Prémios: um dia conta com `minMs` de jogo ativo, com ligação à Internet. Um atestado por cada `certDays` dias jogados; cada um justifica um dia de falta. */
     DAILY: { minMs: 10 * 60000, certDays: 12, certMax: 2 },
     /**
@@ -121,6 +124,7 @@
      * Roupas do Octávio. Com `streak` (as especiais): ganhas com esses dias seguidos, em que o atestado conta. As de época: jogar
      * mesmo todos os dias de uma ronda (ROUND) que acabe na época; um dia com atestado perde a roupa dessa ronda. Época:
      * Pelo menos uma por cada dia do ano (verificado em tests/rewards.test.js). `from`/`to` = [mês, dia], ou `easter` = dias em relação à Páscoa. Desenho em outfits.js.
+     * Com `rescues`: ganha com esse total de salvamentos no modo herói.
      */
     OUTFITS: [
       { id: 'natal', from: [12, 1], to: [12, 26] },
@@ -143,6 +147,7 @@
       { id: 'marinheiro', streak: 7 },
       { id: 'pirata', streak: 14 },
       { id: 'coroa', streak: 30 },
+      { id: 'heroi', rescues: 10 },
     ],
     /**
      * Clube do Octávio: assinatura mensal ou anual do Google Play. Regras em club.js, janela em shop.js, confirmação em supabase/functions/.
@@ -162,6 +167,17 @@
      * tomar por tráfego inválido (os da ajuda contam, mas nunca se recusam). Só aparece com a AdMob ou em testes: os da casa não rendem nada.
      */
     PASS: { ads: 10, hours: 24, daily: 20 },
+    /**
+     * Modo herói (hero.js): salvamentos em série contra o tempo. Não conta para o ranking, os campeonatos nem o recorde.
+     * `seconds` e `goals`: tempo e meta por nível de cores; a meta sobe `growth` a cada salvamento, e a cada `colorEvery` entra mais uma cor.
+     * `bonus`: segundos ganhos por linha; `stuckCost`: segundos perdidos ao trocar as peças quando nenhuma cabe; `extra`: segundos do vídeo opcional,
+     * uma vez por salvamento; `hurry`: segundos finais, com o tempo a vermelho. `intro`: duração do perigo e do susto (ms); `show`: a do desfecho (ms).
+     * `count`: contagem, em segundos, antes de o tempo começar. `free`: sem limites, para a fase de testes. **No lançamento passa a false**: uma série
+     * de teste em cada um dos 4 tabuleiros, e depois só com o passe do dia ou o apoio pago (club.js).
+     * Medir com: node tests/simulacao.js heroi 40 [tabuleiro].
+     */
+    HERO: { dangers: ['moreia', 'rede', 'pedra', 'tubarao'], seconds: [90, 90, 90, 100, 110, 120], goals: [350, 260, 220, 230, 230, 200], growth: 1.1, colorEvery: 3,
+      bonus: { diagonal: 3, touch: 5, sweep: 8 }, stuckCost: 10, extra: 20, hurry: 15, intro: [1500, 1200], count: 3, show: 2600, free: true },
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
     RANKING: { url: '', key: '' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
     /**
@@ -173,7 +189,7 @@
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_180', 'news_170', 'news_160', 'news_150'],
+    NEWS: ['news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */

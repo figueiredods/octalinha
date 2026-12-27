@@ -12,50 +12,118 @@
   <main lang="pt">
     <p><a href="privacidade.html">Privacidade</a> · <a href="#" data-ver="en" lang="en">English</a></p>
     <h1><img src="assets/marca/octalinha-logo.png" width="1130" height="300" alt="Octalinha" class="logo"></h1>
-    <p>Um puzzle de cores com quatro tabuleiros, sem tempo. Para maiores de 16 anos, em Android, pelo Google Play.</p>
-    <h2>Falar connosco</h2>
-    <p>Dúvidas, problemas ou sugestões: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a>. Se algo falhou, diz-nos que aparelho usas e o que estavas a fazer.</p>
-    <h2>Perguntas frequentes</h2>
+    <p>Um puzzle de cores com quatro tabuleiros, sem tempo no jogo normal, e um modo herói contra o tempo. Para maiores de 16 anos, em Android, pelo Google Play.</p>
+    <p><a href="#jogar">Como jogar</a> · <a href="#tabuleiros">Tabuleiros</a> · <a href="#heroi">Modo herói</a> · <a href="#perguntas">Perguntas</a> · <a href="#contacto">Contacto</a></p>
+    <h2 id="jogar">Como jogar</h2>
+    <p>Arrasta uma das três peças para um espaço vazio do tabuleiro. Para a rodar, toca nela antes de a arrastar.</p>
+    <p class="shot"><img src="assets/ajuda/mover.webp" width="640" height="891" alt="Peça amarela de dois octógonos levada para o tabuleiro, com as outras duas peças por cima"></p>
+    <p>Forma linhas de 5 ou mais octógonos da mesma cor. Podem ser horizontais, verticais ou diagonais. A linha desaparece e dá pontos.</p>
+    <div class="shots three">
+      <figure><img src="assets/ajuda/horizontal.webp" width="420" height="420" alt="Cinco octógonos amarelos seguidos na horizontal"><figcaption>Horizontal</figcaption></figure>
+      <figure><img src="assets/ajuda/vertical.webp" width="420" height="420" alt="Linha de octógonos azuis na vertical"><figcaption>Vertical</figcaption></figure>
+      <figure><img src="assets/ajuda/diagonal.webp" width="420" height="420" alt="Cinco octógonos roxos seguidos na diagonal"><figcaption>Diagonal: vale um pouco mais</figcaption></figure>
+    </div>
+    <h3>Linhas maiores</h3>
+    <div class="shots">
+      <figure><img src="assets/ajuda/seis.webp" width="420" height="420" alt="Linha de seis octógonos amarelos, com dois amarelos encostados realçados"><figcaption>Com 6, saem também os da mesma cor que tocam a linha</figcaption></figure>
+      <figure><img src="assets/ajuda/sete.webp" width="420" height="420" alt="Linha de sete octógonos amarelos, com todos os amarelos do tabuleiro realçados"><figcaption>Com 7 ou mais, saem todos os dessa cor</figcaption></figure>
+    </div>
+    <h3>Níveis</h3>
+    <p>Há 6 níveis. O primeiro tem 3 cores e cada nível junta mais uma, até 8. Cada cor tem também o seu símbolo.</p>
+    <p class="shot strip"><img src="assets/ajuda/cores.webp" width="800" height="100" alt="As oito cores, cada uma com o seu símbolo"></p>
+    <h2 id="tabuleiros">Tabuleiros e dificuldade</h2>
+    <p>Os Octávios mostram a dificuldade de cada tabuleiro. Quanto mais difícil é formar linhas, mais pontos vale cada uma. É igual para todos os jogadores.</p>
+    <div class="shots">
+      <figure><img src="assets/ajuda/tabuleiro-octogono.webp" width="420" height="420" alt="Tabuleiro em octógono"><figcaption>Octógono<img src="assets/ajuda/dificuldade-1.webp" width="56" height="56" alt="Dificuldade 1 de 4"></figcaption></figure>
+      <figure><img src="assets/ajuda/tabuleiro-quadrado.webp" width="420" height="420" alt="Tabuleiro quadrado"><figcaption>Quadrado mutante<img src="assets/ajuda/dificuldade-2.webp" width="112" height="56" alt="Dificuldade 2 de 4"></figcaption></figure>
+      <figure><img src="assets/ajuda/tabuleiro-ampulheta.webp" width="420" height="420" alt="Tabuleiro em ampulheta, estreito no meio"><figcaption>Ampulheta<img src="assets/ajuda/dificuldade-3.webp" width="168" height="56" alt="Dificuldade 3 de 4"></figcaption></figure>
+      <figure><img src="assets/ajuda/tabuleiro-trevo.webp" width="420" height="420" alt="Tabuleiro em trevo, com um buraco no meio"><figcaption>Trevo<img src="assets/ajuda/dificuldade-4.webp" width="224" height="56" alt="Dificuldade 4 de 4"></figcaption></figure>
+    </div>
+    <h3>Quadrado mutante</h3>
+    <p>Os octógonos cinzentos são obstáculos: uma linha que lhes toque abre fissuras, e outra parte-os. O tabuleiro muda de fase à medida que fazes linhas.</p>
+    <p>Por cima do tabuleiro há um desafio: linhas de uma cor, ou uma forma. Ao cumpri-lo, ganhas uma peça explosiva, que fica guardada ao lado. Arrasta-a para o tabuleiro quando quiseres: leva tudo à volta.</p>
+    <p class="shot"><img src="assets/ajuda/mutante-pt.webp" width="640" height="723" alt="Quadrado mutante com obstáculos cinzentos no meio e nos cantos, e a faixa com a fase, o desafio e a peça explosiva guardada"></p>
+    <h2 id="heroi">Modo herói</h2>
+    <p>O Octávio está em perigo. Faz os pontos pedidos antes de o tempo acabar. Cada salvamento leva ao seguinte, um pouco mais difícil.</p>
+    <p class="shot"><img src="assets/ajuda/heroi-pt.webp" width="640" height="249" alt="Octávio a fugir de uma moreia, com o tempo que falta por cima e a meta de pontos ao lado"></p>
+    <p>As linhas na diagonal ou com 6 ou mais dão segundos. Se nenhuma peça couber, recebes três novas e perdes 10 segundos. Se o tempo acabar, o Octávio foge sem se magoar e podes tentar outra vez.</p>
+    <p>Não conta para o ranking nem para o recorde de pontos, e a tua partida normal fica à espera. Durante a fase de testes joga-se sem limites; depois do lançamento, tens uma série de teste em cada tabuleiro, e o passe do dia ou o Apoio abrem o resto.</p>
+    <h2>Roupas do Octávio</h2>
+    <p class="shot strip"><img src="assets/ajuda/roupas.webp" width="880" height="240" alt="Octávio vestido de marinheiro, de pirata, de rei dos mares e de herói"></p>
+    <p>As de marinheiro, pirata e rei dos mares ganham-se com 7, 14 e 30 dias seguidos, e a de herói com 10 salvamentos no modo herói. Há ainda uma roupa em cada época do ano, para quem jogar pelo menos 10 minutos em todos os dias de uma ronda. Vê a lista em Menu, Prémios.</p>
+    <h2 id="perguntas">Perguntas frequentes</h2>
     <p><b>Onde posso jogar?</b><br>Em telemóveis e tablets Android, com o jogo instalado pelo Google Play. Num computador também tens de o instalar pelo Google Play, se a loja o mostrar como compatível: num Chromebook, pela Play Store; em Windows, pela app Google Play Games. Não há versão para jogar no browser.</p>
     <p><b>Porque é que o ecrã não roda?</b><br>Em telemóveis joga-se sempre na vertical; em tablets e computadores, sempre na horizontal. Se vires barras pretas num tablet, vira-o para o lado.</p>
-    <p><b>Como faço uma linha?</b><br>Junta 5 octógonos da mesma cor, na horizontal, vertical ou diagonal. Com 6 saem também os da mesma cor que tocam a linha. Com 7 saem todos os dessa cor.</p>
-    <p><b>Como rodo uma peça?</b><br>Toca nela antes de a arrastar.</p>
-    <p><b>Nenhuma peça cabe. E agora?</b><br>Podes ver um anúncio e libertar uma linha à tua escolha, ou começar um jogo novo. Se ficares outra vez sem jogadas antes de fazeres uma linha, outro anúncio liberta mais uma, sem contar. À 3.ª vez sem jogadas, o jogo acaba.</p>
-    <p><b>O jogo tem publicidade?</b><br>Sim, sempre com a etiqueta "Publicidade": um espaço por cima do letreiro nos telemóveis, ou um de cada lado do jogo nos tablets. O anúncio que liberta uma linha só aparece se o pedires. Também são opcionais os vídeos do passe do dia, que abre os 4 tabuleiros e as 17 músicas durante 24 horas.</p>
-    <p><b>Como ganho roupas para o Octávio?</b><br>Joga pelo menos 10 minutos em todos os dias de uma ronda para ganhares a roupa da época, como a do Natal. As de marinheiro, pirata e rei dos mares ganham-se com 7, 14 e 30 dias seguidos. Vê a lista em Menu, Prémios.</p>
+    <p><b>O jogo tem publicidade?</b><br>Sim, exceto para os Super Apoiantes. Tem sempre a etiqueta "Publicidade": um espaço por cima do letreiro nos telemóveis, ou um de cada lado do jogo nos tablets. O anúncio que liberta uma linha e o que dá mais 20 segundos no modo herói só aparecem se os pedires. Também são opcionais os vídeos do passe do dia, que abre os 4 tabuleiros e as 17 músicas durante 24 horas.</p>
     <p><b>O que é o atestado médico?</b><br>Justifica um dia sem jogar, para não perderes a sequência. Não conta para a roupa de época dessa ronda. Ganhas um por cada 12 dias de jogo e podes ter dois.</p>
     <p><b>Como saio do ranking?</b><br>No menu, em Ranking, toca em "Sair e apagar os meus dados". Se já desinstalaste a app, escreve-nos com a tua alcunha.</p>
     <p><b>Mudei de aparelho ou desinstalei o jogo. Como recupero a minha conta?</b><br>No menu, em Ranking, toca em "Continuar com Google" e usa a mesma conta. Voltam a alcunha, o nível, os pontos, os amigos e os símbolos. As roupas, os dias seguidos e o recorde ficam só no aparelho e não voltam.</p>
     <p><b>Durante quanto tempo guardam a minha alcunha?</b><br>Se ficares 4 semanas sem jogar, a alcunha fica livre e outra pessoa pode usá-la. Ao fim de 6 meses a conta é apagada. Os fundadores mantêm as duas.</p>
     <p><b>Como apago a minha conta e os meus dados?</b><br>No menu, em Ranking, toca em "Sair e apagar os meus dados". Sem a app, escreve-nos com a tua alcunha e apagamos tudo.</p>
-    <p><b>Posso jogar sem Internet?</b><br>Sim, no tabuleiro em octógono. Os outros tabuleiros precisam de Internet: se a ligação cair a meio, podes esperar que volte ou começar um jogo novo no octógono. Sem ligação não contam os pontos para o ranking e os campeonatos, o tempo de jogo do dia nem os dias seguidos. Também não há o anúncio que liberta uma linha.</p>
+    <p><b>Posso jogar sem Internet?</b><br>Sim, no tabuleiro em octógono. Os outros tabuleiros precisam de Internet: se a ligação cair a meio, podes esperar que volte ou começar um jogo novo no octógono. Sem ligação não contam os pontos para o ranking e os campeonatos, o tempo de jogo do dia nem os dias seguidos. Também não há o anúncio que liberta uma linha. Os Super Apoiantes jogam nos 4 tabuleiros sem Internet, e os seus pontos contam se a ligação voltar antes de a ronda fechar.</p>
     <p><b>Como desligo o som, a música ou a vibração?</b><br>No menu, em Opções.</p>
     <p><b>Como deixo de enviar estatísticas?</b><br>No menu, em Opções, desliga "Enviar estatísticas anónimas".</p>
     <p><b>Perco a partida se fechar o jogo?</b><br>Não. A partida e o recorde ficam no aparelho, e apagam-se se desinstalares a app.</p>
+    <h2 id="contacto">Falar connosco</h2>
+    <p>Dúvidas, problemas ou sugestões: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a>. Se algo falhou, diz-nos que aparelho usas e o que estavas a fazer.</p>
   </main>
   <main lang="en" hidden>
     <p><a href="privacidade.html">Privacy</a> · <a href="#" data-ver="pt" lang="pt">Português</a></p>
     <h1><img src="assets/marca/octalinha-logo.png" width="1130" height="300" alt="Octalinha" class="logo"></h1>
-    <p>A color puzzle with four boards and no timer. For ages 16 and up, on Android, from Google Play.</p>
-    <h2>Contact us</h2>
-    <p>Questions, problems, or suggestions: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a>. If something went wrong, tell us which device you use and what you were doing.</p>
-    <h2>Frequently asked questions</h2>
+    <p>A color puzzle with four boards, no timer in the regular game, and a hero mode against the clock. For ages 16 and up, on Android, from Google Play.</p>
+    <p><a href="#play">How to play</a> · <a href="#boards">Boards</a> · <a href="#hero">Hero mode</a> · <a href="#questions">Questions</a> · <a href="#contact">Contact</a></p>
+    <h2 id="play">How to play</h2>
+    <p>Drag one of the three pieces into an empty space on the board. To rotate it, tap it before you drag it.</p>
+    <p class="shot"><img src="assets/ajuda/mover.webp" width="640" height="891" alt="Yellow piece of two octagons being moved onto the board, with the other two pieces above"></p>
+    <p>Make lines of 5 or more octagons of the same color. They can be horizontal, vertical, or diagonal. The line disappears and scores points.</p>
+    <div class="shots three">
+      <figure><img src="assets/ajuda/horizontal.webp" width="420" height="420" alt="Five yellow octagons in a horizontal row"><figcaption>Horizontal</figcaption></figure>
+      <figure><img src="assets/ajuda/vertical.webp" width="420" height="420" alt="Vertical line of blue octagons"><figcaption>Vertical</figcaption></figure>
+      <figure><img src="assets/ajuda/diagonal.webp" width="420" height="420" alt="Five purple octagons in a diagonal row"><figcaption>Diagonal: worth a little more</figcaption></figure>
+    </div>
+    <h3>Longer lines</h3>
+    <div class="shots">
+      <figure><img src="assets/ajuda/seis.webp" width="420" height="420" alt="Line of six yellow octagons, with two more yellow ones touching it highlighted"><figcaption>With 6, those of the same color touching the line go too</figcaption></figure>
+      <figure><img src="assets/ajuda/sete.webp" width="420" height="420" alt="Line of seven yellow octagons, with every yellow one on the board highlighted"><figcaption>With 7 or more, every one of that color goes</figcaption></figure>
+    </div>
+    <h3>Levels</h3>
+    <p>There are 6 levels. The first has 3 colors and each level adds one more, up to 8. Each color also has its own symbol.</p>
+    <p class="shot strip"><img src="assets/ajuda/cores.webp" width="800" height="100" alt="The eight colors, each with its own symbol"></p>
+    <h2 id="boards">Boards and difficulty</h2>
+    <p>The little Octávios show how hard each board is. The harder it is to make lines, the more points each one is worth. It is the same for every player.</p>
+    <div class="shots">
+      <figure><img src="assets/ajuda/tabuleiro-octogono.webp" width="420" height="420" alt="Octagon board"><figcaption>Octagon<img src="assets/ajuda/dificuldade-1.webp" width="56" height="56" alt="Difficulty 1 of 4"></figcaption></figure>
+      <figure><img src="assets/ajuda/tabuleiro-quadrado.webp" width="420" height="420" alt="Square board"><figcaption>Mutant square<img src="assets/ajuda/dificuldade-2.webp" width="112" height="56" alt="Difficulty 2 of 4"></figcaption></figure>
+      <figure><img src="assets/ajuda/tabuleiro-ampulheta.webp" width="420" height="420" alt="Hourglass board, narrow in the middle"><figcaption>Hourglass<img src="assets/ajuda/dificuldade-3.webp" width="168" height="56" alt="Difficulty 3 of 4"></figcaption></figure>
+      <figure><img src="assets/ajuda/tabuleiro-trevo.webp" width="420" height="420" alt="Clover board, with a hole in the middle"><figcaption>Clover<img src="assets/ajuda/dificuldade-4.webp" width="224" height="56" alt="Difficulty 4 of 4"></figcaption></figure>
+    </div>
+    <h3>Mutant square</h3>
+    <p>Gray octagons are obstacles: a line touching them cracks them, and another breaks them. The board changes phase as you make lines.</p>
+    <p>Above the board there is a challenge: lines of one color, or a shape. Complete it to win an exploding piece, which is saved next to it. Drag it onto the board whenever you like: it clears everything around it.</p>
+    <p class="shot"><img src="assets/ajuda/mutante-en.webp" width="640" height="723" alt="Mutant square with gray obstacles in the middle and corners, and the strip with the phase, the challenge, and the saved exploding piece"></p>
+    <h2 id="hero">Hero mode</h2>
+    <p>Octávio is in danger. Score the points you need before time runs out. Each rescue leads to the next, a little harder one.</p>
+    <p class="shot"><img src="assets/ajuda/heroi-en.webp" width="640" height="249" alt="Octávio escaping from a moray eel, with the time left above and the points goal beside it"></p>
+    <p>Diagonal lines and lines of 6 or more give you extra seconds. If no piece fits, you get three new ones and lose 10 seconds. If time runs out, Octávio escapes unharmed and you can try again.</p>
+    <p>It does not count toward the ranking or your high score, and your regular game waits for you. During the testing phase you can play without limits; after launch, you get one trial run on each board, and the day pass or a supporter subscription opens the rest.</p>
+    <h2>Octávio’s outfits</h2>
+    <p class="shot strip"><img src="assets/ajuda/roupas.webp" width="880" height="240" alt="Octávio dressed as a sailor, a pirate, the king of the seas, and a hero"></p>
+    <p>The sailor, pirate, and king of the seas outfits take 7, 14, and 30 days in a row, and the hero outfit takes 10 rescues in hero mode. There is also an outfit for each season, for playing at least 10 minutes on every day of a round. See the list in Menu, Prizes.</p>
+    <h2 id="questions">Frequently asked questions</h2>
     <p><b>Where can I play?</b><br>On Android phones and tablets, with the game installed from Google Play. On a computer you also need to install it from Google Play, if the store lists it as compatible: on a Chromebook, through the Play Store; on Windows, through the Google Play Games app. There is no version to play in a browser.</p>
     <p><b>Why doesn’t the screen rotate?</b><br>On phones the game is always in portrait; on tablets and computers, always in landscape. If you see black bars on a tablet, turn it sideways.</p>
-    <p><b>How do I make a line?</b><br>Line up 5 octagons of the same color horizontally, vertically, or diagonally. With 6, those of the same color touching the line go too. With 7, every one of that color goes.</p>
-    <p><b>How do I rotate a piece?</b><br>Tap it before you drag it.</p>
-    <p><b>No piece fits. Now what?</b><br>You can watch an ad and clear a line of your choice, or start a new game. If you run out of moves again before making a line, another ad clears one more, and it does not count. The 3rd time you run out of moves, the game ends.</p>
-    <p><b>Does the game have ads?</b><br>Yes, always labeled "Advertisement": one space above the sign on phones, or one on each side of the game on tablets. The ad that clears a line only appears if you ask for it. The day pass videos, which open all 4 boards and all 17 songs for 24 hours, are optional too.</p>
-    <p><b>How do I earn outfits for Octávio?</b><br>Play for at least 10 minutes on every day of a round to earn the seasonal outfit, such as the Christmas one. The sailor, pirate, and king of the seas outfits take 7, 14, and 30 days in a row. See the list in Menu, Prizes.</p>
+    <p><b>Does the game have ads?</b><br>Yes, except for Super Supporters. Ads are always labeled "Advertisement": one space above the sign on phones, or one on each side of the game on tablets. The ad that clears a line and the one that gives you 20 more seconds in hero mode only appear if you ask for them. The day pass videos, which open all 4 boards and all 17 songs for 24 hours, are optional too.</p>
     <p><b>What is a doctor’s note?</b><br>It excuses a day without playing, so you keep your streak. It does not count toward that round’s seasonal outfit. You earn one for every 12 days of play and can hold two.</p>
     <p><b>How do I leave the ranking?</b><br>In the menu, under Ranking, tap "Leave and delete my data". If you have already uninstalled the app, write to us with your nickname.</p>
     <p><b>I changed devices or uninstalled the game. How do I recover my account?</b><br>In the menu, under Ranking, tap "Continue with Google" and use the same account. Your nickname, level, points, friends, and badges come back. Outfits, days in a row, and your record stay only on the device and do not come back.</p>
     <p><b>How long do you keep my nickname?</b><br>If you do not play for 4 weeks, your nickname is released and someone else can use it. After 6 months the account is deleted. Founders keep both.</p>
     <p><b>How do I delete my account and data?</b><br>In the menu, under Ranking, tap "Leave and delete my data". Without the app, write to us with your nickname and we delete everything.</p>
-    <p><b>Can I play offline?</b><br>Yes, on the octagon board. The other boards need the Internet: if the connection drops during a game, you can wait for it to return or start a new game on the octagon. While you are offline, your points for the ranking and championships, the day’s playing time, and your days in a row do not count. The ad that clears a line is not available either.</p>
+    <p><b>Can I play offline?</b><br>Yes, on the octagon board. The other boards need the Internet: if the connection drops during a game, you can wait for it to return or start a new game on the octagon. While you are offline, your points for the ranking and championships, the day’s playing time, and your days in a row do not count. The ad that clears a line is not available either. Super Supporters can play on all 4 boards offline, and their points count if the connection returns before the round closes.</p>
     <p><b>How do I turn off sounds, music, or vibration?</b><br>In the menu, under Options.</p>
     <p><b>How do I stop sending statistics?</b><br>In the menu, under Options, turn off "Send anonymous statistics".</p>
     <p><b>Do I lose my game if I close the app?</b><br>No. Your game and your record stay on your device, and are deleted if you uninstall the app.</p>
+    <h2 id="contact">Contact us</h2>
+    <p>Questions, problems, or suggestions: <a href="mailto:figueiredods.it@gmail.com">figueiredods.it@gmail.com</a>. If something went wrong, tell us which device you use and what you were doing.</p>
   </main>
   <script src="js/config.js"></script>
   <script src="js/storage.js"></script>
