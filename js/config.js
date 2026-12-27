@@ -155,7 +155,7 @@
      */
     CLUB: { on: true, product: 'clube', board: 'octogono', songs: ['noturno', 'octalinha'], offline: true, keepDays: 7,
       outfits: ['astronauta', 'mergulhador', 'magico'], outfitMs: 3000,
-      server: 'https://sohqecxqskcsezcdzcrx.supabase.co/functions/v1/', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
+      server: '', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
     /**
      * Passe do dia (com CLUB.on): `ads` vídeos vistos até ao fim abrem os tabuleiros e as músicas durante `hours` horas, com anúncios. Os vistos
      * durante um passe contam para o seguinte; os passes a mais ficam guardados. `daily`: vídeos por dia na janela do passe, para a AdMob não os
@@ -163,8 +163,7 @@
      */
     PASS: { ads: 10, hours: 24, daily: 20 },
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
-    RANKING: { url: 'https://sohqecxqskcsezcdzcrx.supabase.co/rest/v1/rpc/', key: 'sb_publishable_qUDxFgwVYhm-GcQxYwRMWg_GmfvolMh',
-      google: '1061784275181-duo4sa3047mr4en9iehhk5m8uqcdieaj.apps.googleusercontent.com' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
+    RANKING: { url: '', key: '' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
     /**
      * Com ranking: pontos enviados de `syncMs` em `syncMs` de jogo. Para todos, a jogar, pergunta-se ao servidor se há Internet:
      * de `checkMs` em `checkMs` com pontos por confirmar, de `idleMs` em `idleMs` sem eles e de `retryMs` em `retryMs` sem ligação.
