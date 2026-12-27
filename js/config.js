@@ -1,13 +1,19 @@
 /** config.js — todos os valores ajustáveis do jogo. */
 (function (g) {
   'use strict';
+  /**
+   * Fase de testes: tabuleiros, músicas, roupas e modo herói abertos a todos, nada à venda, e rondas de um dia.
+   * **No lançamento passa a false**, junto com `select ranking.lancar();` no servidor.
+   */
+  const TESTS = true;
   const config = {
-    VERSION: '1.14.1',
+    VERSION: '1.15.0', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
-     * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
-     * `points`: multiplica os pontos. Com estes valores, os quatro dão pontos parecidos por jogada (medido em tests/simulacao.js).
-     * A ordem dos `points` dá também a dificuldade mostrada no menu, de 1 a 4 Octávios (core.difficulty).
+     * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
+     * `points`: multiplica os pontos. A ordem dos `points` dá também a dificuldade mostrada no menu, de 1 a 4 Octávios (core.difficulty).
+     * Em cada nível, a parte das jogadas que fazem linha tem de descer por essa ordem: octógono, quadrado, ampulheta, trevo. Mexeu em
+     * algum valor? Medir os quatro com: node tests/simulacao.js 20000 5 [tabuleiro].
      * Valores próprios de cada um, do nível 1 ao 6 (mais difícil: menos `echo`, mais `big`, mais `fill` e `refill`):
      * `echo` = parte das peças novas que repete uma cor já presente no tabuleiro; `big` = peso das peças de 4 octógonos;
      * `fill` = parte do tabuleiro ocupada no começo; `refill` = depois de uma linha, com esta parte (ou menos) ocupada,
@@ -15,17 +21,17 @@
      */
     BOARDS: [
       { id: 'octogono', points: 1,
-        echo: [0, 0, 0, 0, 0.3, 0.5], big: [2, 2, 2, 2, 1.5, 1], fill: [0.48, 0.37, 0.3, 0.25, 0.25, 0.25], refill: [0.42, 0.31, 0.2, 0.15, 0.15, 0.15],
+        echo: [0, 0, 0.2, 0.4, 0.7, 0.8], big: [2, 2, 2, 2, 1, 0.9], fill: [0.44, 0.32, 0.3, 0.25, 0.25, 0.25], refill: [0.36, 0.24, 0.2, 0.15, 0.15, 0.15],
         rows: ['...####...', '.########.', '.########.', '##########', '##########', '##########', '##########', '.########.', '.########.', '...####...'] },
       { id: 'quadrado', points: 1.1, mutant: true,
-        echo: [0.6, 0.3, 0.6, 0.8, 0.9, 0.9], big: [1, 1.5, 1, 1, 0.7, 0.3], fill: [0.35, 0.25, 0.25, 0.25, 0.25, 0.25], refill: [0.25, 0.15, 0.15, 0.15, 0.15, 0.15],
+        echo: [0.9, 0.9, 0.9, 0.95, 0.95, 0.95], big: [2.5, 2.2, 1.5, 1, 0.8, 0.6], fill: [0.35, 0.25, 0.25, 0.25, 0.25, 0.25], refill: [0.25, 0.15, 0.15, 0.15, 0.15, 0.15],
         rows: ['########', '########', '########', '########', '########', '########', '########', '########'] },
-      { id: 'trevo', points: 1.25,
-        echo: [0.3, 0.3, 0.7, 0.9, 0.9, 0.9], big: [1.5, 1.5, 1, 1, 0.7, 0.3], fill: [0.35, 0.25, 0.25, 0.25, 0.25, 0.25], refill: [0.22, 0.15, 0.15, 0.15, 0.15, 0.15],
-        rows: ['.###.###.', '####.####', '#########', '#########', '..##.##..', '#########', '#########', '####.####', '.###.###.'] },
       { id: 'ampulheta', points: 1.15,
-        echo: [0.3, 0.3, 0.4, 0.7, 0.9, 0.9], big: [1.5, 1.5, 1.5, 1, 0.8, 0.5], fill: [0.4, 0.3, 0.25, 0.25, 0.25, 0.25], refill: [0.32, 0.22, 0.15, 0.15, 0.15, 0.15],
+        echo: [0, 0, 0.2, 0.6, 0.75, 0.82], big: [0.3, 0.5, 0.7, 0.8, 0.8, 0.7], fill: [0.45, 0.4, 0.25, 0.25, 0.25, 0.25], refill: [0.2, 0.15, 0.15, 0.15, 0.15, 0.15],
         rows: ['#########', '#########', '#########', '.#######.', '..#####..', '.#######.', '#########', '#########', '#########'] },
+      { id: 'trevo', points: 1.25,
+        echo: [0.1, 0.3, 0.7, 0.85, 0.9, 0.9], big: [1, 1.5, 1, 0.9, 0.7, 0.3], fill: [0.4, 0.25, 0.25, 0.25, 0.25, 0.25], refill: [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+        rows: ['.###.###.', '####.####', '#########', '#########', '..##.##..', '#########', '#########', '####.####', '.###.###.'] },
     ],
     /**
      * Tabuleiros com `mutant`: fases internas. Uma fase acaba com `lines` linhas feitas e sem obstáculos; o tabuleiro muda e entra a
@@ -117,9 +123,9 @@
     /**
      * Rondas dos prémios, iguais às do ranking: `dias` seguidos, contados a partir de `from` (uma segunda-feira, a mesma de
      * supabase/ranking.sql). Quem está no ranking usa a duração que o servidor diz; os outros usam esta.
-     * No lançamento, com `ranking.lancar()`, passar para 7.
+     * Um dia na fase de testes (TESTS); uma semana depois de `ranking.lancar()`.
      */
-    ROUND: { from: '2026-12-28', dias: 2 },
+    ROUND: { from: '2026-12-28', dias: TESTS ? 1 : 7 },
     /**
      * Roupas do Octávio. Com `streak` (as especiais): ganhas com esses dias seguidos, em que o atestado conta. As de época: jogar
      * mesmo todos os dias de uma ronda (ROUND) que acabe na época; um dia com atestado perde a roupa dessa ronda. Época:
@@ -152,13 +158,13 @@
     /**
      * Clube do Octávio: assinatura mensal ou anual do Google Play. Regras em club.js, janela em shop.js, confirmação em supabase/functions/.
      * Na app: "Apoia o criador do jogo"; quem paga é Super Apoiante. Um só nível. Os preços e os países de cada plano definem-se na Play Console.
-     * `on`: com false não há cadeados nem venda, e os 4 tabuleiros estão abertos. Ligado no teste interno (1.13.0), onde os cadeados se abrem com
-     * o passe do dia. Antes do teste fechado, decidir; para o público, só com a compra a funcionar.
+     * `on`: com false não há cadeados nem venda, e os 4 tabuleiros estão abertos. Desligado na fase de testes (TESTS), para os testadores
+     * experimentarem tudo; para o público, só com a compra a funcionar.
      * `board` e `songs`: o que é grátis; os outros tabuleiros têm uma partida de experiência. `board` é também o único sem Internet.
      * `offline`: o assinante joga sem Internet em todos os tabuleiros e com ajuda. `keepDays`: dias que a assinatura vale sem resposta do Google Play.
      * `outfits`: roupas só de assinantes, enquanto dura a assinatura; cada uma aparece `outfitMs` no tablet do Octávio.
      */
-    CLUB: { on: true, product: 'clube', board: 'octogono', songs: ['noturno', 'octalinha'], offline: true, keepDays: 7,
+    CLUB: { on: !TESTS, product: 'clube', board: 'octogono', songs: ['noturno', 'octalinha'], offline: true, keepDays: 7,
       outfits: ['astronauta', 'mergulhador', 'magico'], outfitMs: 3000,
       server: '', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
     /**
@@ -172,12 +178,12 @@
      * `seconds` e `goals`: tempo e meta por nível de cores; a meta sobe `growth` a cada salvamento, e a cada `colorEvery` entra mais uma cor.
      * `bonus`: segundos ganhos por linha; `stuckCost`: segundos perdidos ao trocar as peças quando nenhuma cabe; `extra`: segundos do vídeo opcional,
      * uma vez por salvamento; `hurry`: segundos finais, com o tempo a vermelho. `intro`: duração do perigo e do susto (ms); `show`: a do desfecho (ms).
-     * `count`: contagem, em segundos, antes de o tempo começar. `free`: sem limites, para a fase de testes. **No lançamento passa a false**: uma série
+     * `count`: contagem, em segundos, antes de o tempo começar. `free`: sem limites, na fase de testes (TESTS). Depois do lançamento, uma série
      * de teste em cada um dos 4 tabuleiros, e depois só com o passe do dia ou o apoio pago (club.js).
      * Medir com: node tests/simulacao.js heroi 40 [tabuleiro].
      */
     HERO: { dangers: ['moreia', 'rede', 'pedra', 'tubarao'], seconds: [90, 90, 90, 100, 110, 120], goals: [350, 260, 220, 230, 230, 200], growth: 1.1, colorEvery: 3,
-      bonus: { diagonal: 3, touch: 5, sweep: 8 }, stuckCost: 10, extra: 20, hurry: 15, intro: [1500, 1200], count: 3, show: 2600, free: true },
+      bonus: { diagonal: 3, touch: 5, sweep: 8 }, stuckCost: 10, extra: 20, hurry: 15, intro: [1500, 1200], count: 3, show: 2600, free: TESTS },
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
     RANKING: { url: '', key: '' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
     /**
@@ -189,7 +195,7 @@
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
+    NEWS: ['news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */
