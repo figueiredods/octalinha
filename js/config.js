@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const config = {
-    VERSION: '1.11.0',
+    VERSION: '1.13.0',
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal.
@@ -144,6 +144,24 @@
       { id: 'pirata', streak: 14 },
       { id: 'coroa', streak: 30 },
     ],
+    /**
+     * Clube do Octávio: assinatura mensal ou anual do Google Play. Regras em club.js, janela em shop.js, confirmação em supabase/functions/.
+     * Na app: "Apoia o criador do jogo"; quem paga é Super Apoiante. Um só nível. Os preços e os países de cada plano definem-se na Play Console.
+     * `on`: com false não há cadeados nem venda, e os 4 tabuleiros estão abertos. Ligado no teste interno (1.13.0), onde os cadeados se abrem com
+     * o passe do dia. Antes do teste fechado, decidir; para o público, só com a compra a funcionar.
+     * `board` e `songs`: o que é grátis; os outros tabuleiros têm uma partida de experiência. `board` é também o único sem Internet.
+     * `offline`: o assinante joga sem Internet em todos os tabuleiros e com ajuda. `keepDays`: dias que a assinatura vale sem resposta do Google Play.
+     * `outfits`: roupas só de assinantes, enquanto dura a assinatura; cada uma aparece `outfitMs` no tablet do Octávio.
+     */
+    CLUB: { on: true, product: 'clube', board: 'octogono', songs: ['noturno', 'octalinha'], offline: true, keepDays: 7,
+      outfits: ['astronauta', 'mergulhador', 'magico'], outfitMs: 3000,
+      server: 'https://sohqecxqskcsezcdzcrx.supabase.co/functions/v1/', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
+    /**
+     * Passe do dia (com CLUB.on): `ads` vídeos vistos até ao fim abrem os tabuleiros e as músicas durante `hours` horas, com anúncios. Os vistos
+     * durante um passe contam para o seguinte; os passes a mais ficam guardados. `daily`: vídeos por dia na janela do passe, para a AdMob não os
+     * tomar por tráfego inválido (os da ajuda contam, mas nunca se recusam). Só aparece com a AdMob ou em testes: os da casa não rendem nada.
+     */
+    PASS: { ads: 10, hours: 24, daily: 20 },
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
     RANKING: { url: 'https://sohqecxqskcsezcdzcrx.supabase.co/rest/v1/rpc/', key: 'sb_publishable_qUDxFgwVYhm-GcQxYwRMWg_GmfvolMh',
       google: '1061784275181-duo4sa3047mr4en9iehhk5m8uqcdieaj.apps.googleusercontent.com' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
