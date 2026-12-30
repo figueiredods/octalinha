@@ -219,3 +219,24 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 .shots figcaption img { display: block; width: auto; height: 24px; margin: 4px auto 0; }
 .shot img { max-width: 380px; margin: 0 auto; }
 .shot.strip img { max-width: 100%; border-radius: 0; }
+/* Quadros das opções, na página de ajuda: cabem em 320 px sem deslizar para o lado. */
+.page table { width: 100%; margin: 0 0 14px; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 2px solid #d39a4e; border-radius: 14px; font-size: 15px; line-height: 1.25; }
+.page caption { margin-bottom: 8px; font-weight: 700; text-align: left; }
+.page th, .page td { padding: 9px 8px; text-align: center; }
+.page tr > :first-child { width: 31%; text-align: left; }
+.page .ads tr > :first-child { width: 38%; }
+.page thead th { background: #0d3a47; color: #fff6e2; vertical-align: bottom; }
+.page tbody th { font-weight: 600; }
+.page tbody tr > * { border-top: 1px solid #ecd2a0; }
+.page tbody tr > :last-child { background: #ffe9b8; }
+.page thead th:first-child { border-top-left-radius: 11px; }
+.page thead th:last-child { border-top-right-radius: 11px; }
+.page tbody tr:last-child > :last-child { border-bottom-right-radius: 11px; }
+.page td.yes { font-weight: 700; color: #0b6b45; }
+.page td.no { color: #a3283b; }
+.page .tip { padding: 10px 14px; border-radius: 14px; background: #ffe9b8; }
+@media (max-width: 480px) { .page table { font-size: 13px; } .page th, .page td { padding: 8px 4px; } .page tr > :first-child { width: 29%; padding-left: 7px; } }
+@media (max-width: 350px) { .page table { font-size: 12px; } .page th, .page td { padding: 8px 2px; } .page tr > :first-child { width: 27%; } }
+#helloTest ol { margin: 0 0 12px; padding-left: 22px; }
+#helloTest li { margin-bottom: 6px; padding-left: 4px; }
+#helloTest li::before { display: none; }

@@ -10,6 +10,7 @@
   const LOCALE = { pt: 'pt-PT', en: 'en-US' };
   const TEXT = {
     pt: {
+      helloGo: 'Continuar',
       loginOff: 'O login com Google ainda não está disponível. Tenta mais tarde.',
       loginFile: 'O jogo está aberto como ficheiro, e a Google só consegue voltar a um endereço da Internet ou do computador. Para entrares com a conta, fecha esta página e abre o jogo com dois cliques em ferramentas/jogar_no_mac.command.',
       loginCancelled: 'Não entraste com a conta Google. Podes tentar outra vez.',
@@ -107,6 +108,7 @@
       invOver: 'Esse convite ou campeonato já não está disponível.', invFull: 'Chegaste ao máximo: 100 amigos e 20 jogadores em cada campeonato.', invMany: 'Já fizeste muitos convites ou campeonatos hoje. Tenta amanhã.',
     },
     en: {
+      helloGo: 'Continue',
       loginOff: 'Google sign-in is not available yet. Try again later.',
       loginFile: 'The game is open as a file, and Google can only return to a web or local address. To sign in, close this page and open the game by double-clicking ferramentas/jogar_no_mac.command.',
       loginCancelled: 'You did not sign in with Google. You can try again.',
@@ -229,6 +231,9 @@
       leave: 'Leave and delete my data', leaveT: 'Delete your ranking account?', leave1: 'On all your devices, you will lose your nickname, level, points, friends, and championships. This cannot be undone.', leave2: 'You will also lose your badges (★, ◆, or ♛).',
       leave3: 'Your current game, record, outfits, and day streak stay on this device. After you leave, someone else can sign in with their own Google account.', leaveNo: 'Cancel', leaveYes: 'Yes, delete everything and leave',
       helloT: 'Welcome to Octalinha!', hello1: 'Sign in with your Google account to get:', hello2: 'the ranking, with a nickname, levels, and badges', hello3: 'friends and championships', hello4: 'your account back if you change devices or uninstall the game',
+      test1: 'Thank you for taking part in the test! Your help matters a lot in getting the game ready for everyone.', test2: 'How to get the ★ founder star',
+      test3: 'During the test, link your Google account and choose a nickname to join the ranking.', test4: 'Do not use "Leave and delete my data": you would lose your account and the star.',
+      test5: 'After the launch, update the game and play one game while connected to the Internet, with the same Google account.', test6: 'The star appears next to your nickname. Anyone who joins after the launch can no longer earn it.', test7: 'You are already in the ranking: step 1 is done.',
       helloNo: 'Play without an account', helloNote: 'You can sign in later in Menu > Ranking. We do not keep your name or email.', helpMore: 'Full help, with pictures',
       sickT: 'Use a doctor’s note?', sickYes: 'Use it and keep my streak', sickNo: 'Do not use it and start over',
       offlineT: 'You are offline', offline1: 'You can play on the octagon, but until you are connected none of this counts:', offline2: 'points for the ranking and for championships with friends', offline3: 'today’s playing time, days in a row, and prizes',
