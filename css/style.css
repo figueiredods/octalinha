@@ -121,6 +121,10 @@ input[type=text] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px s
 #rankMsg:empty, #helloMsg:empty, #friendMsg:empty, #rankInfo:empty { display: none; }
 #rankMsg, #helloMsg, #friendMsg { text-align: center; font-weight: 600; }
 #rankInfo, #rankTime { white-space: pre-line; }
+/* A janela do ranking é comprida: a mensagem fica sempre à vista no topo, mesmo com a página corrida. */
+#rankMsg { position: sticky; top: -8px; z-index: 1; padding: 8px 10px; border-radius: 12px; background: #ffe9b0; color: #0d3a47; }
+#nickMsg { margin: 12px 0 8px; padding: 10px 12px; border-radius: 12px; background: #ffdcd3; color: #8f1d2c; text-align: center; font-weight: 600; }
+#nickMsg:empty { display: none; }
 #rankTime { margin: 0; text-align: center; font-weight: 600; }
 #rankTime:empty { display: none; }
 dialog .google { display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #747775; background: #fff; color: #1f1f1f; }
