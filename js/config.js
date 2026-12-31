@@ -7,7 +7,7 @@
    */
   const TESTS = true;
   const config = {
-    VERSION: '1.18.6', TESTS,
+    VERSION: '1.18.7', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
@@ -166,7 +166,7 @@
     ],
     /**
      * Clube do Octávio: assinatura mensal ou anual do Google Play (`product`), com roupas próprias, símbolo no ranking e sem anúncios enquanto dura.
-     * `forever`: compra única "sem anúncios", para sempre. Regras em club.js, janela em shop.js, confirmação da assinatura em supabase/functions/.
+     * `forever`: compra única "Sem anúncios", sem prazo. Regras em club.js, janela em shop.js, confirmação da assinatura em supabase/functions/.
      * Na app: "Apoia o criador do jogo"; quem assina é Super Apoiante. Os preços e os países definem-se na Play Console. Todo o jogo é grátis.
      * `on`: com false não há venda. Desligado na fase de testes (TESTS); para o público, só com a compra a funcionar.
      * `keepDays`: dias que a assinatura vale sem resposta do Google Play. `outfits`: roupas só de assinantes, enquanto dura a assinatura; cada
