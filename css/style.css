@@ -123,8 +123,8 @@ input[type=text] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px s
 #rankInfo, #rankTime { white-space: pre-line; }
 /* A janela do ranking é comprida: a mensagem fica sempre à vista no topo, mesmo com a página corrida. */
 #rankMsg { position: sticky; top: -8px; z-index: 1; padding: 8px 10px; border-radius: 12px; background: #ffe9b0; color: #0d3a47; }
-#nickMsg { margin: 12px 0 8px; padding: 10px 12px; border-radius: 12px; background: #ffdcd3; color: #8f1d2c; text-align: center; font-weight: 600; }
-#nickMsg:empty { display: none; }
+#nickMsg, #renameMsg { margin: 12px 0 8px; padding: 10px 12px; border-radius: 12px; background: #ffdcd3; color: #8f1d2c; text-align: center; font-weight: 600; }
+#nickMsg:empty, #renameMsg:empty, #rankMine:empty, #rankOld:empty { display: none; }
 #rankTime { margin: 0; text-align: center; font-weight: 600; }
 #rankTime:empty { display: none; }
 dialog .google { display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #747775; background: #fff; color: #1f1f1f; }
@@ -140,7 +140,7 @@ dialog .google { display: flex; align-items: center; justify-content: center; ga
 #profileMsg { text-align: center; font-weight: 600; }
 .facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 10px; margin: 6px 0 14px; }
 .facts dt, .facts dd { margin: 0; padding: 7px 0; border-bottom: 1px solid #e8d3a4; overflow-wrap: anywhere; }
-.facts dd { font-weight: 700; text-align: right; }
+.facts dd { font-weight: 700; text-align: right; white-space: pre-line; }
 #profileDays { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 #lapText { margin-bottom: 10px; }
 #cupName { margin-bottom: 8px; }
