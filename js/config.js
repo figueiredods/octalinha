@@ -2,12 +2,12 @@
 (function (g) {
   'use strict';
   /**
-   * Fase de testes: tabuleiros, músicas, roupas e modo herói abertos a todos, nada à venda, e rondas de um dia.
+   * Fase de testes: todas as roupas para vestir, nada à venda, e rondas de um dia.
    * **No lançamento passa a false**, junto com `select ranking.lancar();` no servidor.
    */
   const TESTS = true;
   const config = {
-    VERSION: '1.16.0', TESTS,
+    VERSION: '1.18.1', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
@@ -57,7 +57,7 @@
     },
     LINE_MIN: 5,           // octógonos seguidos da mesma cor que formam uma linha (ver tests/simulacao.js)
     TRAY: 3,               // peças disponíveis em simultâneo
-    MAX_BLOCKS: 3,         // à 3.ª vez sem jogadas o jogo acaba (antes disso, um anúncio liberta uma linha); a segunda ajuda não conta (core.helpOnBlock)
+    MAX_BLOCKS: 2,         // uma ajuda por partida: da 1.ª vez sem jogadas um anúncio (ou nada, sem Internet) liberta uma linha; à 2.ª o jogo acaba
     // Pontos
     POINTS_CELL: 10,       // por octógono numa linha horizontal ou vertical
     DIAGONAL_FACTOR: 1.2,  // a diagonal vale um pouco mais (+20%)
@@ -65,21 +65,30 @@
     SWEEP_LINE: 7,         // com esta (ou maior) saem todos os da mesma cor no tabuleiro
     // Níveis: a dificuldade vem do número de cores e das peças que saem, que cada tabuleiro afina com `echo` e `big` (ver BOARDS).
     // `goal` = pontos feitos dentro do nível para aparecer a proposta de subida.
+    // `points`: multiplica os pontos das linhas, para que um bom jogador ganhe sempre um pouco mais por jogada num nível mais difícil
+    // (menos no modo herói, que tem metas próprias). Mexeu na dificuldade? Medir com: node tests/simulacao.js jogos 40 [tabuleiro].
     LEVELS: [
-      { colors: 3, goal: 1000 },
-      { colors: 4, goal: 1200 },
-      { colors: 5, goal: 1400 },
-      { colors: 6, goal: 1600 },
-      { colors: 7, goal: 1800 },
-      { colors: 8, goal: Infinity },
+      { colors: 3, goal: 1000, points: 1 },
+      { colors: 4, goal: 1700, points: 1.4 },
+      { colors: 5, goal: 2400, points: 1.7 },
+      { colors: 6, goal: 3200, points: 2 },
+      { colors: 7, goal: 4100, points: 2.3 },
+      { colors: 8, goal: Infinity, points: 2.7 },
     ],
+    STREAK_KEEP: 3,        // a série de linhas só se perde ao fim destas jogadas seguidas sem nenhuma
+    /**
+     * Desafio do Octávio (daily.js): por dia, o mesmo tabuleiro e as mesmas peças para todos, com `moves` jogadas. `days`: um por dia, à vez.
+     * `level`: nível de cores (0 = 3 cores); `stars`: pontos para 1, 2 e 3 estrelas. Mexeu? Medir com: node tests/simulacao_objetivos.js desafio 60.
+     */
+    CHALLENGE: { from: '2026-12-28', moves: 30, days: [
+      { board: 'octogono', level: 1, stars: [1000, 1800, 2500] }, { board: 'ampulheta', level: 1, stars: [500, 1400, 2200] },
+      { board: 'quadrado', level: 1, stars: [1000, 1900, 2600] }, { board: 'trevo', level: 1, stars: [500, 1400, 2300] },
+      { board: 'octogono', level: 2, stars: [700, 1700, 2500] }, { board: 'quadrado', level: 2, stars: [500, 1300, 2300] },
+      { board: 'ampulheta', level: 2, stars: [600, 1400, 2200] }] },
     // Letreiro (ms)
     LED_RECORD_MS: 6000,
     ADS_PER_CAMPAIGN: 2,   // apresentações no banner antes de mudar de marca
-    // Símbolo da marca em partículas (ms). Fica sempre visível tempo suficiente para ser
-    // reconhecido: abaixo de ~500 ms passaria a publicidade subliminar, que é proibida.
-    SYMBOL_HOLD_MS: 900,
-    PLACEMENT_MS: 6500,    // duração do product placement junto aos pontos
+    PLACEMENT_MS: 6500,    // duração do product placement junto aos pontos; abaixo de ~500 ms seria publicidade subliminar, que é proibida
     PLACEMENT_GAP_MS: 12000,
     // Com avisos por ler, o Octávio aponta para o sino de tempos a tempos (ms, mais até metade ao acaso)
     POINT_MS: 24000,
@@ -93,7 +102,7 @@
      * manter `testing: true` até publicar.
      */
     ADS: {
-      provider: 'casa', testing: true, houseMs: 5000, // no lançamento, 15000 (plano de receitas)
+      provider: 'casa', testing: true, houseMs: 5000, // fica assim no lançamento: mais tempo cansa sem render
       rewarded: { android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313' },
       banner: { android: 'ca-app-pub-3940256099942544/6300978111', ios: 'ca-app-pub-3940256099942544/2934735716' },
       bannerMs: 60000, // uma apresentação por minuto à vista; também é o mínimo da AdMob entre pedidos
@@ -118,7 +127,7 @@
     MUSIC_LEVEL: 0.35,
     /** Música do modo herói, original e sintetizada em audio.js: volume e batidas por minuto no começo e no fim do tempo. */
     TENSE: { level: 0.5, bpm: [104, 156] },
-    /** Prémios: um dia conta com `minMs` de jogo ativo, com ligação à Internet. Um atestado por cada `certDays` dias jogados; cada um justifica um dia de falta. */
+    /** Prémios: um dia conta com `minMs` de jogo ativo, com ou sem Internet. Um atestado por cada `certDays` dias jogados; cada um justifica um dia de falta. */
     DAILY: { minMs: 10 * 60000, certDays: 12, certMax: 2 },
     /**
      * Rondas dos prémios, iguais às do ranking: `dias` seguidos, contados a partir de `from` (uma segunda-feira, a mesma de
@@ -156,34 +165,26 @@
       { id: 'heroi', rescues: 10 },
     ],
     /**
-     * Clube do Octávio: assinatura mensal ou anual do Google Play. Regras em club.js, janela em shop.js, confirmação em supabase/functions/.
-     * Na app: "Apoia o criador do jogo"; quem paga é Super Apoiante. Um só nível. Os preços e os países de cada plano definem-se na Play Console.
-     * `on`: com false não há cadeados nem venda, e os 4 tabuleiros estão abertos. Desligado na fase de testes (TESTS), para os testadores
-     * experimentarem tudo; para o público, só com a compra a funcionar.
-     * `board` e `songs`: o que é grátis; os outros tabuleiros têm uma partida de experiência. `board` é também o único sem Internet.
-     * `offline`: o assinante joga sem Internet em todos os tabuleiros e com ajuda. `keepDays`: dias que a assinatura vale sem resposta do Google Play.
-     * `outfits`: roupas só de assinantes, enquanto dura a assinatura; cada uma aparece `outfitMs` no tablet do Octávio.
+     * Clube do Octávio: assinatura mensal ou anual do Google Play (`product`), com roupas próprias, símbolo no ranking e sem anúncios enquanto dura.
+     * `forever`: compra única "sem anúncios", para sempre. Regras em club.js, janela em shop.js, confirmação da assinatura em supabase/functions/.
+     * Na app: "Apoia o criador do jogo"; quem assina é Super Apoiante. Os preços e os países definem-se na Play Console. Todo o jogo é grátis.
+     * `on`: com false não há venda. Desligado na fase de testes (TESTS); para o público, só com a compra a funcionar.
+     * `keepDays`: dias que a assinatura vale sem resposta do Google Play. `outfits`: roupas só de assinantes, enquanto dura a assinatura; cada
+     * uma aparece `outfitMs` no tablet do Octávio.
      */
-    CLUB: { on: !TESTS, product: 'clube', board: 'octogono', songs: ['noturno', 'octalinha'], offline: true, keepDays: 7,
+    CLUB: { on: !TESTS, product: 'clube', forever: 'sem_anuncios', keepDays: 7,
       outfits: ['astronauta', 'mergulhador', 'magico'], outfitMs: 3000,
       server: '', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
-    /**
-     * Passe do dia (com CLUB.on): `ads` vídeos vistos até ao fim abrem os tabuleiros e as músicas durante `hours` horas, com anúncios. Os vistos
-     * durante um passe contam para o seguinte; os passes a mais ficam guardados. `daily`: vídeos por dia na janela do passe, para a AdMob não os
-     * tomar por tráfego inválido (os da ajuda contam, mas nunca se recusam). Só aparece com a AdMob ou em testes: os da casa não rendem nada.
-     */
-    PASS: { ads: 10, hours: 24, daily: 20 },
     /**
      * Modo herói (hero.js): salvamentos em série contra o tempo. Não conta para o ranking, os campeonatos nem o recorde.
      * `seconds` e `goals`: tempo e meta por nível de cores; a meta sobe `growth` a cada salvamento, e a cada `colorEvery` entra mais uma cor.
      * `bonus`: segundos ganhos por linha; `stuckCost`: segundos perdidos ao trocar as peças quando nenhuma cabe; `extra`: segundos do vídeo opcional,
      * uma vez por salvamento; `hurry`: segundos finais, com o tempo a vermelho. `intro`: duração do perigo e do susto (ms); `show`: a do desfecho (ms).
-     * `count`: contagem, em segundos, antes de o tempo começar. `free`: sem limites, na fase de testes (TESTS). Depois do lançamento, uma série
-     * de teste em cada um dos 4 tabuleiros, e depois só com o passe do dia ou o apoio pago (club.js).
+     * `count`: contagem, em segundos, antes de o tempo começar. Aberto a todos, nos 4 tabuleiros, com ou sem Internet.
      * Medir com: node tests/simulacao.js heroi 40 [tabuleiro].
      */
     HERO: { dangers: ['moreia', 'rede', 'pedra', 'tubarao'], seconds: [90, 90, 90, 100, 110, 120], goals: [350, 260, 220, 230, 230, 200], growth: 1.1, colorEvery: 3,
-      bonus: { diagonal: 3, touch: 5, sweep: 8 }, stuckCost: 10, extra: 20, hurry: 15, intro: [1500, 1200], count: 3, show: 2600, free: TESTS },
+      bonus: { diagonal: 3, touch: 5, sweep: 8 }, stuckCost: 10, extra: 20, hurry: 15, intro: [1500, 1200], count: 3, show: 2600 },
     /** Ranking com alcunha, só para quem entra (ver supabase/ranking.sql). A chave é pública: só chama as funções do ranking. */
     RANKING: { url: '', key: '' }, // cliente Web da Google Cloud, público: o mesmo do Supabase
     /**
@@ -195,7 +196,7 @@
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
+    NEWS: ['news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */

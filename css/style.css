@@ -24,7 +24,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 button:active { translate: 0 2px; }
 :focus-visible { outline: 3px solid #ff6b57; outline-offset: 2px; }
 
-dialog { width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow-y: auto; border: 0; border-radius: 26px; padding: 22px; color: inherit;
+dialog { width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 24px - 2 * max(env(safe-area-inset-top), env(safe-area-inset-bottom))); overflow-y: auto; border: 0; border-radius: 26px; padding: 22px; color: inherit;
   background: #fff6e2; box-shadow: 0 8px 0 #d39a4e, 0 30px 60px rgba(2, 40, 52, .5); }
 /* Barra sempre à vista: no Mac costuma ficar escondida e não se percebe que há mais em baixo. */
 dialog::-webkit-scrollbar { width: 12px; }
@@ -48,7 +48,7 @@ dialog button { display: block; width: 100%; min-height: 48px; margin-top: 10px;
 dialog .main { min-height: 54px; font-size: 20px; background: #ffc42e; box-shadow: 0 4px 0 #d98d10; }
 dialog .danger { background: #b3261e; color: #fff; }
 dialog :disabled { opacity: .6; cursor: default; }
-.note { font-size: 14px; margin: 10px 0 0; text-align: center; color: #47646c; }
+.note { text-wrap: balance; font-size: 14px; margin: 10px 0 0; text-align: center; color: #47646c; }
 fieldset { margin: 18px 0 8px; padding: 0; border: 0; }
 legend { padding: 0; font-weight: 600; }
 #levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -59,11 +59,6 @@ legend { padding: 0; font-weight: 600; }
 #boards .hard { width: 52px; height: 13px; } /* até 4 Octávios de 13 px */
 @media (max-width: 359px) { #boards .hard { width: 40px; height: 10px; } }
 #boards button { position: relative; }
-#boards [data-can=clube] .shape, #boards [data-can=rede] .shape { opacity: .4; }
-#boards [data-can=experiencia]::after, #boards [data-can=clube]::after, #boards [data-can=rede]::after { content: "◆"; position: absolute; right: 5px; top: 1px; font-size: 14px; color: #c02f45; }
-#boards [data-can=clube]::after { content: "🔒"; font-size: 12px; }
-#boards [data-can=rede]::after { content: "⚡"; font-size: 12px; }
-#boards [aria-pressed=true]::after { color: #ffd84a; }
 #langs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 #langs button { min-height: 44px; }
 #levels [aria-pressed=true], #boards [aria-pressed=true], #langs [aria-pressed=true] { background: #0f7680; color: #fff; }
@@ -72,7 +67,8 @@ input[type=checkbox] { appearance: none; width: 52px; height: 30px; margin: 0; b
 input[type=checkbox]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: translate .15s; }
 input:checked { background: #128a80; }
 input:checked::after { translate: 22px 0; }
-@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } #bell.ring svg { animation-duration: .01s; rotate: none; } }
+.calm dialog[open] { animation: none; }
+.calm #bell.ring svg { animation-duration: .01s; rotate: none; }
 
 #menu h1 { margin: -4px 0 8px; }
 #menu h1 img { display: block; width: 100%; height: auto; }
@@ -104,10 +100,7 @@ progress::-moz-progress-bar { background: #128a80; }
 #clubBuy small { font-size: 13px; font-weight: 500; line-height: 1.25; }
 #clubBuy small:empty, #clubMsg:empty { display: none; }
 #clubMsg { text-align: center; font-weight: 600; }
-#passCount { margin: 12px 0 8px; }
-#passState, #passNote { text-align: center; font-weight: 600; margin: 10px 0 0; }
-#passState:empty, #passNote:empty { display: none; }
-#passBtn small, #heroBtn small { display: block; font-size: 13px; font-weight: 500; color: #47646c; }
+#heroBtn small, #newBtn small, #moreBtn small { display: block; font-size: 13px; font-weight: 500; color: #47646c; }
 #clubManage { display: block; padding: 12px; text-align: center; font-weight: 600; }
 #wardrobe .club canvas { opacity: .75; }
 #prizeText { text-align: center; }
@@ -183,7 +176,7 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 .cup h4 { margin: 0; font-size: 18px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chips button { width: auto; min-height: 44px; margin: 0; padding: 0 12px; font-size: 16px; }
-.pair small.new { color: #c02f45; font-weight: 700; }
+.pair small.new { color: #a8243a; font-weight: 700; }
 
 #freeBar { position: fixed; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 22px; background: #fff6e2; box-shadow: 0 5px 0 #d39a4e; text-align: center; }
 #freeBar p { margin: 0; font-weight: 600; }
@@ -240,3 +233,58 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 #helloTest ol { margin: 0 0 12px; padding-left: 22px; }
 #helloTest li { margin-bottom: 6px; padding-left: 4px; }
 #helloTest li::before { display: none; }
+
+/* Desafio do Octávio, Viagem e resultado */
+#dailyMine, #questStars { margin: 0 0 8px; }
+#dailyMine:empty { display: none; }
+#questStars { font-size: 44px; line-height: 1; text-align: center; color: #b8740a; }
+#questText { text-align: center; }
+#dailyMonth { text-align: center; }
+#calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+#calendar span { text-align: center; font-size: 13px; color: #47646c; }
+#calendar button { min-height: 44px; margin: 0; padding: 2px 0; border-radius: 10px; font-size: 15px; line-height: 1.1; }
+#calendar small, #map small { display: block; min-height: 11px; font-size: 10px; line-height: 1.1; letter-spacing: -1px; }
+#calendar .done { background: #0f7680; color: #fff; }
+#calendar .now { outline: 3px solid #ffc42e; outline-offset: -1px; }
+#goalT { margin-top: 8px; text-align: center; }
+#goalArt { display: block; width: 240px; max-width: 100%; margin: 6px auto; }
+#goalList { margin: 8px 0; }
+#map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 16px; }
+#map button { min-height: 48px; margin: 0; padding: 2px 0; line-height: 1.1; }
+#map [aria-pressed=true] { background: #0f7680; color: #fff; }
+#onceBox { margin-bottom: 6px; }
+
+/* Aspeto escuro (look.js): só cores */
+.dark, .dark body { background: #0b2430; color: #e4f1ef; }
+.dark dialog { background: #12303d; color: #e4f1ef; box-shadow: 0 8px 0 #0a1c25, 0 30px 60px rgba(0, 0, 0, .6); }
+.dark dialog::-webkit-scrollbar-thumb { border-color: #12303d; background: #4d6b78; }
+.dark dialog::backdrop { background: rgba(2, 14, 20, .7); }
+.dark dialog button { background: #23495a; }
+.dark dialog .main { background: #ffc42e; color: #0d3a47; box-shadow: 0 4px 0 #a86c08; }
+.dark dialog .danger { background: #b3261e; color: #fff; }
+.dark dialog .google { background: #fff; color: #1f1f1f; }
+.dark .note, .dark .pair small, .dark #heroBtn small, .dark #newBtn small, .dark #moreBtn small, .dark #calendar span, .dark #newsList button { color: #a9c4c9; }
+.dark #newBtn.main small { color: #47646c; }
+.dark #newsList button { background: none; }
+.dark #newsList .new { color: #e4f1ef; }
+.dark a { color: #6fdccd; }
+.dark .big, .dark #questStars { color: #ffd84a; }
+.dark #levels [aria-pressed=true], .dark #boards [aria-pressed=true], .dark #langs [aria-pressed=true], .dark #wardrobe [aria-pressed=true], .dark #map [aria-pressed=true], .dark #calendar .done { background: #0f7680; color: #fff; }
+.dark #dangers div { background: #23495a; }
+.dark progress, .dark progress::-webkit-progress-bar { background: #23495a; }
+.dark progress::-webkit-progress-value { background: #35c4b5; }
+.dark input[type=checkbox] { background: #4d6b78; }
+.dark input:checked { background: #17998f; }
+.dark input[type=text], .dark select { border-color: #4d6b78; background: #0b2430; color: #e4f1ef; }
+.dark #menuBtn, .dark #bell::before { background: #4a5f6b; box-shadow: 0 4px 0 #22343f; }
+.dark #menuBtn i { background: #e4f1ef; }
+.dark #bell { color: #e4f1ef; }
+.dark .facts dt, .dark .facts dd { border-color: #2b5061; }
+.dark .cup { border-color: #2b5061; }
+.dark .ranks li:not(.ouro, .prata, .bronze, .me), .dark .people li { background: #1b3f4f; }
+.dark .ranks li:not(.ouro, .prata, .bronze) button, .dark .people small, .dark .people .flag { color: #a9c4c9; }
+.dark .ranks button, .dark .people .flag { background: none; }
+.dark .pair small.new { color: #ff9aa8; }
+.dark #freeBar { background: #12303d; box-shadow: 0 5px 0 #0a1c25; }
+.dark #freeBar button { background: #23495a; }
+.dark #freeBar [aria-pressed=true] { background: #0f7680; }
