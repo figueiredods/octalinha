@@ -87,13 +87,24 @@ progress { appearance: none; -webkit-appearance: none; display: block; width: 10
 progress::-webkit-progress-bar { background: #e8d3a4; }
 progress::-webkit-progress-value { background: #128a80; }
 progress::-moz-progress-bar { background: #128a80; }
-#wardrobe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-#wardrobe button { min-height: 0; margin: 0; padding: 0 0 8px; overflow: hidden; font-size: 14px; line-height: 1.2; display: flex; flex-direction: column; justify-content: flex-start; }
-#wardrobe canvas { width: 100%; height: auto; margin-bottom: 6px; }
-#wardrobe small { display: block; padding: 2px 4px 0; font-size: 12px; font-weight: 500; }
-#wardrobe [aria-disabled=true] canvas { filter: grayscale(1); opacity: .45; }
+.wardrobe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wardrobe button { min-height: 0; margin: 0; padding: 0 0 8px; overflow: hidden; font-size: 14px; line-height: 1.2; display: flex; flex-direction: column; justify-content: flex-start; }
+.wardrobe canvas { width: 100%; height: auto; margin-bottom: 6px; }
+.wardrobe small { display: block; padding: 2px 4px 0; font-size: 12px; font-weight: 500; }
+#wardrobe [aria-disabled=true] { cursor: default; }
+.wardrobe h4 { grid-column: 1 / -1; margin: 10px 0 0; font-size: 16px; }
+#packOutfit { margin-bottom: 8px; }
+#packText { text-align: center; }
+#countriesH { outline: none; }
+#countriesArt { display: block; width: 176px; max-width: 100%; margin: 0 auto 8px; border-radius: 18px; }
+#countriesFind { margin: 8px 0; }
+#countriesList { height: 34vh; min-height: 150px; margin-bottom: 12px; overflow-y: auto; overscroll-behavior: contain; }
+#countriesList button { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0 0 6px; padding: 6px 12px; font-size: 16px; line-height: 1.2; text-align: left; }
+#countriesList [aria-pressed=true] { background: #0f7680; color: #fff; }
+#countriesList [aria-disabled=true] { opacity: .5; cursor: default; }
+.flag { flex: none; border-radius: 4px; box-shadow: 0 0 0 1px rgba(20, 30, 50, .35); }
 #wardrobe [aria-pressed=true] { background: #0f7680; color: #fff; }
-#prizeArt { display: block; width: 240px; max-width: 100%; margin: 0 auto 12px; border-radius: 18px; }
+#prizeArt, #lookArt, #packArt { display: block; width: 240px; max-width: 100%; margin: 0 auto 12px; border-radius: 18px; }
 #clubArt { display: block; width: 240px; max-width: 100%; margin: 0 auto 14px; border-radius: 18px; }
 #clubBuy b, #clubBuy small { display: block; }
 #clubBuy button { padding: 8px 12px; }
@@ -145,23 +156,30 @@ dialog .google { display: flex; align-items: center; justify-content: center; ga
 #lapText { margin-bottom: 10px; }
 #cupName { margin-bottom: 8px; }
 .ranks { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.ranks li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 36px; column-gap: 6px; align-items: center; min-height: 40px; padding: 0 0 0 8px; border-radius: 12px; background: #fbeac6; }
+.ranks li { display: grid; grid-template: "place pic name name flag" auto "place pic pts marks flag" auto / 24px 44px auto minmax(0, 1fr) 36px; column-gap: 5px; align-content: center; align-items: center; min-height: 48px; padding: 3px 0 3px 8px; border-radius: 12px; background: #fbeac6; }
 .ranks li::before { content: none; }
 .ranks li.me:not(.ouro, .prata, .bronze) { background: #0f7680; color: #fff; font-weight: 700; }
 /* Medalhas dos três primeiros. A linha do próprio jogador mantém-se reconhecível pelo contorno. */
-.ranks .ouro { min-height: 50px; padding-top: 8px; background: linear-gradient(100deg, #ffc72e, #ffe58a 45%, #f7b91c); }
+.ranks .ouro { min-height: 54px; padding-top: 6px; background: linear-gradient(100deg, #ffc72e, #ffe58a 45%, #f7b91c); }
 .ranks .prata { background: linear-gradient(100deg, #b9c3cb, #eef2f5 45%, #b3bec7); }
 .ranks .bronze { background: linear-gradient(100deg, #d08a4e, #efbd8c 45%, #cb8447); }
 .ranks :is(.ouro, .prata, .bronze) { color: #0d3a47; font-weight: 700; }
 .ranks :is(.ouro, .prata, .bronze) button { color: inherit; }
 .ranks .me:is(.ouro, .prata, .bronze) { box-shadow: inset 0 0 0 3px #0f7680; }
-.ranks .ouro span:nth-child(2) { position: relative; }
-.ranks .ouro span:nth-child(2)::before { content: ""; position: absolute; left: -7px; top: -11px; width: 21px; height: 16px; rotate: -16deg; pointer-events: none;
+.ranks .place { position: relative; }
+/* A coroa do 1.º fica no número: por cima do Octávio confundia-se com a roupa Rei dos mares. */
+.ranks .ouro .place::before { content: ""; position: absolute; left: -7px; top: -13px; width: 21px; height: 16px; rotate: -16deg; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath d='M6 28 3 9l10 7 8-13 8 13 10-7-3 19z' fill='%23ffb300' stroke='%237a3d00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23e8455a'/%3E%3C/svg%3E") center / contain no-repeat; }
-.ranks span:nth-child(2) { display: flex; align-items: center; min-width: 0; }
 .ranks b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
-.ranks span:nth-child(3) { font-variant-numeric: tabular-nums; }
+.ranks .marks { display: flex; flex: none; }
+/* A alcunha fica com a linha toda e os pontos e os símbolos por baixo: ao lado, não cabia (a janela é estreita também nos tablets). */
+.ranks .place { grid-area: place; } .ranks .pic { grid-area: pic; } .ranks .flag { grid-area: flag; } .ranks .who { display: contents; }
+.ranks b { grid-area: name; line-height: 1.25; } .ranks .marks { grid-area: marks; }
+.ranks .pts { grid-area: pts; font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .ranks button, .people .flag { flex: none; min-height: 36px; width: 36px; margin: 0; background: none; font-size: 16px; color: #47646c; }
+#lookT { overflow-wrap: anywhere; }
+.ranks .pic { width: 44px; height: 44px; min-height: 44px; padding: 0; }
+.ranks .pic canvas { display: block; width: 44px; height: 44px; }
 .people { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .people li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin: 0; min-height: 48px; padding: 6px 6px 6px 12px; border-radius: 12px; background: #fbeac6; }
 .people li::before { content: none; }
@@ -187,6 +205,10 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 #freeBar div { display: flex; gap: 8px; }
 #freeBar button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 14px; font: inherit; font-weight: 600; color: inherit; background: #f3dcae; cursor: pointer; }
 #freeBar [aria-pressed=true] { background: #0f7680; color: #fff; }
+#lessonBar { position: fixed; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 14px; border-radius: 22px; background: #fff6e2; box-shadow: 0 5px 0 #d39a4e; pointer-events: none; }
+#lessonBar[hidden] { display: none; }
+#lessonBar p { flex: 1; margin: 0; font-weight: 600; line-height: 1.2; }
+#lessonBar button { min-height: 44px; padding: 0 10px; border: 0; border-radius: 14px; font: inherit; font-weight: 600; color: inherit; background: #f3dcae; cursor: pointer; pointer-events: auto; }
 
 #ad { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; box-shadow: none; color: #fff; text-align: center;
   padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 20px); background: linear-gradient(color-mix(in srgb, var(--ad2) 45%, #06222c), #06222c); }
@@ -272,7 +294,7 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 .dark #newsList .new { color: #e4f1ef; }
 .dark a { color: #6fdccd; }
 .dark .big, .dark #questStars { color: #ffd84a; }
-.dark #levels [aria-pressed=true], .dark #boards [aria-pressed=true], .dark #langs [aria-pressed=true], .dark #wardrobe [aria-pressed=true], .dark #map [aria-pressed=true], .dark #calendar .done { background: #0f7680; color: #fff; }
+.dark #levels [aria-pressed=true], .dark #boards [aria-pressed=true], .dark #langs [aria-pressed=true], .dark #wardrobe [aria-pressed=true], .dark #countriesList [aria-pressed=true], .dark #map [aria-pressed=true], .dark #calendar .done { background: #0f7680; color: #fff; }
 .dark #dangers div { background: #23495a; }
 .dark progress, .dark progress::-webkit-progress-bar { background: #23495a; }
 .dark progress::-webkit-progress-value { background: #35c4b5; }
@@ -288,6 +310,6 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 .dark .ranks li:not(.ouro, .prata, .bronze) button, .dark .people small, .dark .people .flag { color: #a9c4c9; }
 .dark .ranks button, .dark .people .flag { background: none; }
 .dark .pair small.new { color: #ff9aa8; }
-.dark #freeBar { background: #12303d; box-shadow: 0 5px 0 #0a1c25; }
-.dark #freeBar button { background: #23495a; }
+.dark #freeBar, .dark #lessonBar { background: #12303d; box-shadow: 0 5px 0 #0a1c25; }
+.dark #freeBar button, .dark #lessonBar button { background: #23495a; }
 .dark #freeBar [aria-pressed=true] { background: #0f7680; }

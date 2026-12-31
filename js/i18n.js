@@ -24,7 +24,11 @@
       cupOwn: 'Já criaste um campeonato que está a decorrer. Podes criar outro quando acabar, ou se saíres dele.',
       cupGuest: 'Já estás num campeonato como convidado. Só podes aceitar outro quando esse acabar, ou se saíres dele.',
       cupNameBad: 'O nome deve ter 3 a 24 letras ou números, com 4 números no máximo, e sem palavras ofensivas.',
-      lessonDrag: 'Arrasta a peça e junta 5 da mesma cor', lessonTurn: 'Toca na peça para a rodar', lessonDrop: 'Agora arrasta-a para a linha', lessonDone: 'Já sabes jogar!', recordIs: p => `Recorde ${p}`,
+      exWays: 'Arrasta a peça para um destes 3 lugares', exCounts: 'Agora faz uma linha de 5, 6 ou 7 amarelos', exNext: n => (n === 1 ? 'O mesmo tabuleiro: falta 1 lugar' : 'O mesmo tabuleiro: experimenta outro lugar'),
+      exAcross: 'Horizontal: 5 da mesma cor, lado a lado', exDown: 'Vertical: 5 da mesma cor, de cima a baixo', exDiagonal: 'Diagonal: também conta e vale mais pontos',
+      exFive: '5 seguidos: sai só a linha. Os outros amarelos ficam', exSix: '6 seguidos: saem também os amarelos encostados à linha', exSeven: '7 ou mais seguidos: saem todos os amarelos do tabuleiro', skip: 'Saltar', examples: 'Ver exemplos no tabuleiro',
+      news_1210: 'Novidades: exemplos no tabuleiro, em Menu > Mais > Como jogar. Mostram as linhas na horizontal, na vertical e na diagonal, e o que sai com 5, 6 ou 7 seguidos da mesma cor. A tua partida fica guardada enquanto os vês.',
+      lessonTurn: 'Toca na peça para a rodar', lessonDrop: 'Agora arrasta-a para a linha', lessonDone: 'Já sabes jogar!', recordIs: p => `Recorde ${p}`,
       news_1170: 'Novidades: a peça nova cabe sempre, enquanto houver uma casa livre, e o jogo só acaba com o tabuleiro cheio, com uma ajuda por partida. Há um recorde por tabuleiro e por nível, os níveis mais difíceis valem mais pontos, o jogo abre logo na tua partida e o tabuleiro ficou sem publicidade.',
       news_1150: 'Novidades: nesta versão de teste, os 4 tabuleiros, as músicas e o modo herói estão todos abertos, e o ranking fecha todos os dias.',
       news_1140: 'Novidades: o modo herói, em que salvas o Octávio antes que o tempo acabe, e um ícone novo.',
@@ -50,7 +54,7 @@
       heroInvite: 'Salva o Octávio antes que o tempo acabe', heroResume: 'Continuar o salvamento', heroGoal: n => `Faz ${n} pontos!`, heroHud: n => `Meta: ${n}`,
       heroSwap: n => `Peças novas: −${n} s`, heroBonus: n => `+${n} s`, heroWord: 'Salvo!', heroAlert: (name, n, s) => `O Octávio está em perigo: ${name}. Faz ${n} pontos em ${s} segundos.`,
       d_moreia: 'Moreia', d_rede: 'Rede de pesca', d_pedra: 'Pedra', d_tubarao: 'Tubarão', dTimes: n => (n === 0 ? 'Por vencer' : n === 1 ? 'Vencido 1 vez' : `Vencido ${n} vezes`),
-      heroTotal: (n, need) => (n >= need ? `Já salvaste o Octávio ${n} vezes.` : `Salvaste o Octávio ${n} de ${need} vezes. Com ${need}, ele ganha a roupa de herói.`),
+      heroTotal: (n, need) => (n >= need ? `Já salvaste o Octávio ${n} vezes.` : `Salvaste o Octávio ${n} de ${need} vezes. Com ${need}, ele ganha uma roupa.`),
       o_heroi: 'Herói', needRescues: n => `${n} salvamentos`, prizeRescues: (name, n) => `Com ${n} salvamentos, o Octávio ganhou a roupa "${name}".`,
       daily: 'Desafio do Octávio', journey: 'Viagem', dailyLeave: 'Sair do desafio', journeyLeave: 'Sair da viagem', dailyResume: 'Continuar o desafio', journeyResume: 'Continuar a viagem', movesLeft: n => (n === 1 ? '1 jogada' : `${n} jogadas`),
       dailyRule: n => `Todos os dias um desafio novo: o mesmo tabuleiro e as mesmas peças para todos. Tens ${n} jogadas para fazer o máximo de pontos.`, dailyPlay: 'Jogar o desafio de hoje', dailyRepeat: 'Jogar outra vez', dailyNew: 'Novo hoje',
@@ -81,6 +85,11 @@
       
       
       
+      surprise: 'Surpresa', needMonth: n => `${n}.º mês de apoio`, needCountry: 'Super Apoiante: países novos todos os meses', tier_bronze: 'Bronze', tier_prata: 'Prata', tier_ouro: 'Ouro', tier_diamante: 'Diamante', tier_lenda: 'Lenda',
+      monthsT: n => (n ? `Super Apoiante: ${n} ${n === 1 ? 'mês' : 'meses'}` : 'Super Apoiante'), countriesT: (n, all) => `Países: ${n} de ${all}`, countriesLeft: n => (n === 1 ? 'Mais 1 país' : `Mais ${n} países`),
+      packT: (n, tier) => `${n}.º mês de apoio: ${tier}`, packOutfit: names => `Roupa nova: ${names}.`, packCountries: n => (n === 1 ? 'Podes também escolher 1 país, que fica teu mesmo que deixes de apoiar.' : `Podes também escolher ${n} países, que ficam teus mesmo que deixes de apoiar.`),
+      clubCountries: (n, mine, all) => (mine < all ? `És tu que escolhes os ${n} países de cada mês. Já tens ${mine} de ${all}.` : `Já tens os ${all} países.`),
+      countriesPick: n => (n === 1 ? 'Escolhe 1 país' : `Escolhe ${n} países`), countriesN: (n, max) => `Escolhidos: ${n} de ${max}`, countriesOk: n => (n === 0 ? 'Escolhe pelo menos um' : n === 1 ? 'Ficar com este país' : `Ficar com estes ${n} países`),
       clubOnly: 'Super Apoiante', freeNow: 'Libertar uma linha', 
       
       
@@ -89,7 +98,7 @@
       trialThen: (n, d, p) => `${n} dias grátis. A ${d} são cobrados ${p}, com renovação automática`,
       clubSoon: 'O apoio ainda não está disponível no teu país.', clubApp: 'O apoio faz-se na app Android, instalada pelo Google Play.', clubNone: 'O Google Play não está a responder. Verifica a ligação e tenta mais tarde.', 
       
-      o_astronauta: 'Astronauta', o_mergulhador: 'Mergulhador', o_magico: 'Mágico',
+      o_astronauta: 'Astronauta', o_mergulhador: 'Mergulhador', o_magico: 'Mágico', o_cozinheiro: 'Cozinheiro', o_detetive: 'Detetive', o_cavaleiro: 'Cavaleiro', o_vaqueiro: 'Vaqueiro', o_viking: 'Viking', o_robo: 'Robô', o_farao: 'Faraó', o_dragao: 'Dragão', o_galaxia: 'Guardião da galáxia',
       adLoading: 'A carregar o anúncio…', adLeft: s => `Faltam ${s} s`,
       offerText: (p, n, c) => `Fizeste ${p} pontos no nível ${n}. O nível ${n + 1} junta mais uma cor (passam a ser ${c}) e as linhas valem mais pontos. O tabuleiro e os pontos continuam.`,
       goUp: n => `Subir para o nível ${n}`, stay: n => `Ficar no nível ${n}`,
@@ -120,6 +129,9 @@
       rankHud: (p, d) => (d === 1 ? `Ranking hoje: ${p}` : `Ranking: ${p}`), rankMenu: (p, d) => `${p} pontos ${d === 1 ? 'hoje' : 'nesta ronda'}`, rankMine: (p, n, d) => `${p} pontos ${d === 1 ? 'hoje' : 'nesta ronda'} · ${n}.º lugar`,
       rankWas: (n, p) => `A ronda anterior acabou: ficaste em ${n}.º lugar, com ${p} pontos.`, rankMoves: (h, x) => `Os níveis mudam às ${h}, daqui a ${x}, e a lista de hoje pode mudar com eles.`,
       proTop: 'Maior recorde', recordOld: 'numa versão anterior', recordOlder: 'Versão anterior, sem tabuleiro', nickUsed: 'Essa alcunha já está ocupada. Escolhe outra.', nickSoon: d => `Mudaste a alcunha há menos de 7 dias. Podes voltar a mudar a ${d}.`, nickChanged: n => `A tua alcunha agora é ${n}. O resto ficou igual.`,
+      news_1200: 'Novidades: as roupas do Octávio que ainda não ganhaste são agora uma surpresa. Vês como se ganha cada uma, mas só a descobres quando for tua. As que já tens ficam na mesma: Menu > Prémios.',
+      news_1190: 'Novidades: o ranking e os campeonatos mostram agora o Octávio de cada jogador, com a roupa que tem vestida. Toca nele para o veres em grande e saberes como se ganha a roupa. Os outros também veem a tua: podes mudá-la ou tirá-la em Menu > Prémios.',
+      noOutfit: 'Sem roupa vestida', lookAt: (name, outfit) => `Ver o Octávio de ${name}: ${outfit}`, lookHow: how => `Como se ganha: ${how}`,
       news_1185: 'Novidades: já podes mudar a alcunha sem perder nada, em Menu > Mais > Perfil. O Perfil mostra todos os teus recordes, por tabuleiro e nível, e o ranking mostra sempre os pontos de hoje.',
       rankCount: n => (n === 1 ? '1 jogador neste nível' : `${n} jogadores neste nível`),
       accept: 'Aceitar', refuse: 'Recusar', tapAgain: 'Confirmar', removeFriend: n => `Deixar de ser amigo de ${n}`, cancelInvite: n => `Cancelar o convite a ${n}`,
@@ -143,7 +155,11 @@
       cupOwn: 'You already created a championship that is still running. You can create another when it ends, or if you leave it.',
       cupGuest: 'You are already in a championship as a guest. You can only accept another when it ends, or if you leave it.',
       cupNameBad: 'The name must have 3 to 24 letters or numbers, with no more than 4 numbers and no offensive words.',
-      lessonDrag: 'Drag the piece to line up 5 of a color', lessonTurn: 'Tap the piece to rotate it', lessonDrop: 'Now drag it into the line', lessonDone: 'You know how to play!', recordIs: p => `Record ${p}`,
+      exWays: 'Drag the piece to one of these 3 spots', exCounts: 'Now make a line of 5, 6, or 7 yellows', exNext: n => (n === 1 ? 'Same board: 1 spot left' : 'Same board: try another spot'),
+      exAcross: 'Horizontal: 5 of the same color, side by side', exDown: 'Vertical: 5 of the same color, top to bottom', exDiagonal: 'Diagonal: it counts too, and scores more points',
+      exFive: '5 in a row: only the line clears. The other yellows stay', exSix: '6 in a row: yellows touching the line clear too', exSeven: '7 or more in a row: every yellow on the board clears', skip: 'Skip', examples: 'See examples on the board',
+      news_1210: 'What’s new: examples on the board, in Menu > More > How to play. They show horizontal, vertical, and diagonal lines, and what clears with 5, 6, or 7 of the same color in a row. Your game is saved while you watch them.',
+      lessonTurn: 'Tap the piece to rotate it', lessonDrop: 'Now drag it into the line', lessonDone: 'You know how to play!', recordIs: p => `Record ${p}`,
       news_1170: 'What’s new: a new piece always fits as long as there is a free space, and the game only ends when the board is full, with one help per game. There is a record for each board and level, harder levels are worth more points, the game opens straight into your current game, and the board has no ads.',
       news_1150: 'What’s new: in this test version, all 4 boards, the songs, and hero mode are open, and the ranking closes every day.',
       news_1140: 'What’s new: hero mode, where you rescue Octávio before time runs out, and a new icon.',
@@ -171,7 +187,7 @@
       heroInvite: 'Rescue Octávio before time runs out', heroResume: 'Continue the rescue', heroLeave: 'Leave hero mode', heroGoal: n => `Score ${n} points!`, heroHud: n => `Goal: ${n}`,
       heroSwap: n => `New pieces: −${n} s`, heroBonus: n => `+${n} s`, heroWord: 'Safe!', heroAlert: (name, n, s) => `Octávio is in danger: ${name}. Score ${n} points in ${s} seconds.`,
       d_moreia: 'Moray eel', d_rede: 'Fishing net', d_pedra: 'Rock', d_tubarao: 'Shark', dTimes: n => (n === 0 ? 'Not beaten yet' : n === 1 ? 'Beaten once' : `Beaten ${n} times`),
-      heroTotal: (n, need) => (n >= need ? `You have rescued Octávio ${n} times.` : `You have rescued Octávio ${n} of ${need} times. At ${need}, he gets the hero outfit.`),
+      heroTotal: (n, need) => (n >= need ? `You have rescued Octávio ${n} times.` : `You have rescued Octávio ${n} of ${need} times. At ${need}, he gets an outfit.`),
       o_heroi: 'Hero', needRescues: n => `${n} rescues`, prizeRescues: (name, n) => `With ${n} rescues, Octávio earned the "${name}" outfit.`,
       daily: 'Octávio’s Challenge', journey: 'Journey', dailyLeave: 'Leave the challenge', journeyLeave: 'Leave the journey', dailyResume: 'Continue the challenge', journeyResume: 'Continue the journey', movesLeft: n => (n === 1 ? '1 move' : `${n} moves`),
       dailyRule: n => `A new challenge every day: the same board and the same pieces for everyone. You have ${n} moves to score as many points as you can.`, dailyPlay: 'Play today’s challenge', dailyRepeat: 'Play again', dailyNew: 'New today',
@@ -202,6 +218,11 @@
       
       
       
+      surprise: 'Surprise', needMonth: n => `Month ${n} of support`, needCountry: 'Super Supporter: new countries every month', tier_bronze: 'Bronze', tier_prata: 'Silver', tier_ouro: 'Gold', tier_diamante: 'Diamond', tier_lenda: 'Legend',
+      monthsT: n => (n ? `Super Supporter: ${n} ${n === 1 ? 'month' : 'months'}` : 'Super Supporter'), countriesT: (n, all) => `Countries: ${n} of ${all}`, countriesLeft: n => (n === 1 ? '1 more country' : `${n} more countries`),
+      packT: (n, tier) => `Month ${n} of support: ${tier}`, packOutfit: names => `New outfit: ${names}.`, packCountries: n => (n === 1 ? 'You can also choose 1 country, yours to keep even if you stop supporting.' : `You can also choose ${n} countries, yours to keep even if you stop supporting.`),
+      clubCountries: (n, mine, all) => (mine < all ? `You choose the ${n} countries each month. You have ${mine} of ${all}.` : `You already have all ${all} countries.`),
+      countriesPick: n => (n === 1 ? 'Choose 1 country' : `Choose ${n} countries`), countriesN: (n, max) => `Chosen: ${n} of ${max}`, countriesOk: n => (n === 0 ? 'Choose at least one' : n === 1 ? 'Keep this country' : `Keep these ${n} countries`),
       clubOnly: 'Super Supporter', freeNow: 'Clear a line', 
       
       
@@ -210,7 +231,7 @@
       trialThen: (n, d, p) => `${n} days free. On ${d} you are charged ${p}, and it renews automatically`,
       clubSoon: 'Support is not available in your country yet.', clubApp: 'You can support the game in the Android app, installed from Google Play.', clubNone: 'Google Play is not responding. Check your connection and try again later.', 
       
-      o_astronauta: 'Astronaut', o_mergulhador: 'Diver', o_magico: 'Magician',
+      o_astronauta: 'Astronaut', o_mergulhador: 'Diver', o_magico: 'Magician', o_cozinheiro: 'Chef', o_detetive: 'Detective', o_cavaleiro: 'Knight', o_vaqueiro: 'Cowboy', o_viking: 'Viking', o_robo: 'Robot', o_farao: 'Pharaoh', o_dragao: 'Dragon', o_galaxia: 'Galaxy guardian',
       adLoading: 'Loading the ad…', adLeft: s => `${s} s left`,
       offerText: (p, n, c) => `You scored ${p} points on level ${n}. Level ${n + 1} adds one more color, making ${c}, and lines are worth more points. You keep your board and your points.`,
       goUp: n => `Go up to level ${n}`, stay: n => `Stay on level ${n}`,
@@ -241,6 +262,9 @@
       rankHud: (p, d) => (d === 1 ? `Ranking today: ${p}` : `Ranking: ${p}`), rankMenu: (p, d) => `${p} points ${d === 1 ? 'today' : 'this round'}`, rankMine: (p, n, d) => `${p} points ${d === 1 ? 'today' : 'this round'} · #${n}`,
       rankWas: (n, p) => `The previous round is over: you finished #${n}, with ${p} points.`, rankMoves: (h, x) => `Levels change at ${h}, in ${x}, and today’s list may change with them.`,
       proTop: 'Highest record', recordOld: 'in an earlier version', recordOlder: 'Earlier version, no board', nickUsed: 'That nickname is already taken. Choose another one.', nickSoon: d => `You changed your nickname less than 7 days ago. You can change it again on ${d}.`, nickChanged: n => `Your nickname is now ${n}. Everything else stayed the same.`,
+      news_1200: 'What’s new: Octávio’s outfits you have not earned yet are now a surprise. You can see how to earn each one, but you only find out what it is when it is yours. The ones you already have stay the same: Menu > Prizes.',
+      news_1190: 'What’s new: the ranking and championships now show each player’s Octávio in the outfit he is wearing. Tap him to see him up close and find out how to earn the outfit. Other players see yours too: you can change it or take it off in Menu > Prizes.',
+      noOutfit: 'No outfit on', lookAt: (name, outfit) => `See ${name}’s Octávio: ${outfit}`, lookHow: how => `How to get it: ${how}`,
       news_1185: 'What’s new: you can now change your nickname without losing anything, in Menu > More > Profile. Your Profile shows all your records, by board and level, and the ranking always shows today’s points.',
       rankSum: 'The ranking adds up the points from every game you play online during the round, on any board. Your record is something else: your best single game.',
       nickBtn: 'Change nickname', newNick: 'New nickname', renameNote: 'Everything stays: records, outfits, days in a row, points, level, friends, and championships. You can change it once every 7 days, and your old nickname becomes free for someone else.', renameBtn: 'Save nickname',
@@ -252,10 +276,10 @@
       nickNone: 'There is no player with that nickname.', nickSelf: 'That is your own nickname.', invRefused: 'That player does not want to receive this invitation.', invTwice: 'That player is already on the list or has already been invited.',
       invOver: 'That invitation or championship is no longer available.', invFull: 'You reached the limit: 100 friends and 20 players in each championship.', invMany: 'You have sent too many invitations or created too many championships today. Try again tomorrow.',
       // textos fixos do index.html
-      club1: 'Three exclusive outfits for Octávio', club2: 'A badge next to your nickname in the ranking', club3: 'No ads: no ad spaces, and no videos for help', club4: 'Points you score offline also count for the ranking, if you reconnect before the round closes',
+      club1: 'A surprise outfit each month, for the first 12 months, with a bronze, silver, gold, diamond, or legend medal. You wear them while you support the game, and your months add up even if you take a break', club5: '10 country outfits of your choice each month, until you have all 195. They stay yours even if you stop supporting', packPick: 'Choose countries', countriesT0: 'Choose your countries', countriesNote: 'You cannot swap them later. Any you leave for later are not lost: choose them in Prizes, where you also put them on.', countriesFind: 'Search for a country', countriesNone: 'No country with that name.', countriesBack: 'Choose later', club2: 'A badge next to your nickname in the ranking', club3: 'No ads: no ad spaces, and no videos for help', club4: 'Points you score offline also count for the ranking, if you reconnect before the round closes',
       clubFree: 'The whole game is free: all 4 boards, the challenges, the Journey, hero mode, and all 17 songs.',
       monthlyT: 'Super Supporter', clubLead: 'As a Super Supporter, you get:', clubOwned: 'Already purchased: restore', noAds: 'Play with no ads',
-      clubTerms: 'Super Supporter is a subscription, charged by Google Play until you cancel, which you can do at any time. The benefits last while you support the game. The game may end one day, always with notice.',
+      clubTerms: 'Super Supporter is a subscription, charged by Google Play until you cancel, which you can do at any time. The benefits last while you support the game, except the country outfits, which stay yours. The game may end one day, always with notice.',
       dark: 'Dark look', moving: 'Animations', toMenu: 'Back to the menu', journeyFullName: 'Octávio’s Journey', dailyNoteLong: 'You can play any day of this month, as often as you like: your best result is kept. Only your first try today counts for the ranking.',
       keepOn: 'Save progress to my account', keepNote: 'You can save your progress to your account: records, days in a row, doctor’s notes, outfits, hero mode, challenges, and Journey. If you change devices or uninstall the game, everything comes back when you sign in with the same Google account. Turn on the option below.',
       todayNote: 'Only the time you are actually playing counts, online or offline.',
@@ -264,7 +288,7 @@
       googleNote: 'Used only to recognize you if you uninstall the game or change devices: your nickname, level, points, badges, and game progress (records, days in a row, outfits, challenges, and Journey) come back. We do not keep your name or email, and we have no access to your Gmail.',
       leave1: 'On all your devices, you will lose your nickname, level, points, friends, championships, and the copy of your progress saved in your account. This cannot be undone.',
       leave3: 'Your current game, records, outfits, day streak, challenges, and Journey stay on this device. After you leave, someone else can sign in with their own Google account.',
-      rank2: 'By joining, you agree that we store a code that represents your Google account, your nickname, your points, moves, and play time for each day, your level, and your game progress (records, days in a row, outfits, challenges, and Journey), and that players on your level see your nickname, badges, and points. Other players can invite you by nickname; only those you accept as friends see your level. You can leave and delete everything whenever you like. The game works the same without the ranking.',
+      rank2: 'By joining, you agree that we store a code that represents your Google account, your nickname, your points, moves, and play time for each day, your level, and your game progress (records, days in a row, outfits, challenges, and Journey), and that players on your level see your nickname, your Octávio’s outfit, your badges, and your points. Other players can invite you by nickname; only those you accept as friends see your level. You can leave and delete everything whenever you like. The game works the same without the ranking.',
       
       
       clubT: 'Support the developer', 
@@ -277,8 +301,9 @@
       pickLevel: 'Choose a level', help: 'How to play', options: 'Options', sound: 'Sounds', music: 'Music', track: 'Which music', vibration: 'Vibration',
       offers: 'Suggest moving up a level', stats: 'Send anonymous statistics', statsNote: 'Only used to improve the game. No personal information.',
       adPrivacy: 'Ad choices', age: 'For ages 16 and up', privacy: 'Privacy',
-      help1: 'Drag a piece from the top into an empty space. Tap it to rotate it.',
+      help1: 'Drag a piece into an empty space. Tap it to rotate it.',
       help2: 'Make lines of 5 or more of the same color: horizontal, vertical, or diagonal.',
+      help3: 'With 5 in a row, only the line clears. With 6, so do those of the same color touching it. With 7 or more, every one of that color clears.',
       hero: 'Hero mode', heroAlbum: 'Dangers beaten',
       consentT: 'Will you help improve the game?',
       consent1: 'The statistics are only used to understand and improve the game: level, board, points, moves, playing time, and ads shown.',
@@ -305,7 +330,7 @@
       rank1: 'The points you score while connected to the Internet count for a ranking played in rounds, with 10 levels that open as more players join. Everyone starts on level 1. At the end of each round, the top players move up and the last ones move down. Level 10 is called OcTEN and has only 10 places.',
       nick: 'Choose your nickname', nickNote: '3 to 16 letters or numbers. Do not use your real name.',
       
-      join: 'Accept and join', rankNote: 'Each round you can move up or down one ranking level at most, and everyone starts again from zero. This is not the color level you pick in the game. ★ founder', rankNoteClub: ', ◆ Super Supporter', rankNoteFlag: '. Use the flag to report an offensive nickname.',
+      join: 'Accept and join', rankNote: 'Each round you can move up or down one ranking level at most, and everyone starts again from zero. This is not the color level you pick in the game. ★ founder', rankNoteClub: ', ◆ Super Supporter', rankNoteFlag: '. Tap an Octávio to see him up close. Use the flag to report an offensive nickname.',
       friends: 'Friends', friendsT: 'Friends and championships', friendNeed: 'Invite friends by nickname, see which level they are on, and play championships of your own. First you need a nickname, which you create when you join the ranking.',
       friendGo: 'Create my nickname', invitesT: 'Invitations for you', friendNone: 'You have no friends here yet. Ask for their nicknames and invite them.',
       cupsT: 'Championships', cupNote: 'Everyone in the same table, without levels. Everyone starts from zero when they join. You can be in two at a time: one you create and one you are invited to.', cupNew: 'New championship', cupCreate: 'Create',
@@ -334,6 +359,8 @@
   /** Mês e ano de um dia, e as iniciais dos dias da semana (0 = segunda). */
   const month = d => { const s = new Date(d + 'T12:00Z').toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' }); return s[0].toUpperCase() + s.slice(1); };
   const weekday = i => new Date(Date.UTC(2024, 0, 1 + i, 12)).toLocaleDateString(LOCALE[lang], { weekday: 'narrow', timeZone: 'UTC' });
-  g.OL.i18n = { t, set, date, time, month, weekday, lang: () => lang, num: n => n.toLocaleString(LOCALE[lang]), /** Segundos em m:ss. */ clock: s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`,
+  /** Nome de uma roupa. O dos países vem do sistema; num muito antigo, fica o código. */
+  const outfit = id => { const code = id.startsWith('pais_') && id.slice(5).toUpperCase(); if (!code) return t('o_' + id); try { return new Intl.DisplayNames(LOCALE[lang], { type: 'region' }).of(code); } catch (e) { return code; } };
+  g.OL.i18n = { t, set, outfit, date, time, month, weekday, lang: () => lang, num: n => n.toLocaleString(LOCALE[lang]), /** Segundos em m:ss. */ clock: s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`,
     slogan: camp => (lang === 'en' && camp.sloganEn) || camp.slogan, video: camp => (lang === 'en' && camp.videoUrlEn) || camp.videoUrl };
 })(typeof window !== 'undefined' ? window : globalThis);

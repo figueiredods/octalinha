@@ -9,7 +9,7 @@
   /** Venda do Super Apoiante. Na fase de testes, true só numa versão para o teste interno, nunca para o teste fechado; no lançamento fica sempre ligada. */
   const SALE = false;
   const config = {
-    VERSION: '1.18.12', TESTS,
+    VERSION: '1.22.0', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
@@ -57,6 +57,7 @@
         ['........', '........', '...22...', '..2..2..', '..2..2..', '...22...', '........', '........'],
       ],
     },
+    LESSON_MS: 5500,       // quanto tempo fica à vista a explicação de cada exemplo da aula; um toque avança
     LINE_MIN: 5,           // octógonos seguidos da mesma cor que formam uma linha (ver tests/simulacao.js)
     TRAY: 3,               // peças disponíveis em simultâneo
     MAX_BLOCKS: 2,         // uma ajuda por partida: da 1.ª vez sem jogadas um anúncio (ou nada, sem Internet) liberta uma linha; à 2.ª o jogo acaba
@@ -143,7 +144,7 @@
      * Pelo menos uma por cada dia do ano (verificado em tests/rewards.test.js). `from`/`to` = [mês, dia], ou `easter` = dias em relação à Páscoa. Desenho em outfits.js.
      * Com `rescues`: ganha com esse total de salvamentos no modo herói.
      */
-    OUTFITS: [
+    OUTFITS: [ // roupa nova: acrescentar também em ranking.roupas(), em supabase/ranking.sql, para se ver no ranking
       { id: 'natal', from: [12, 1], to: [12, 26] },
       { id: 'anonovo', from: [12, 27], to: [1, 6] },
       { id: 'inverno', from: [1, 7], to: [1, 31] },
@@ -171,11 +172,13 @@
      * Regras em club.js, janela em shop.js, confirmação da assinatura em supabase/functions/.
      * Na app: "Apoia o criador do jogo"; quem assina é Super Apoiante. Os preços e os países definem-se na Play Console. Todo o jogo é grátis.
      * `on`: com false não há venda. Desligado na fase de testes (TESTS), a não ser com SALE; para o público, só com a compra a funcionar.
-     * `keepDays`: dias que a assinatura vale sem resposta do Google Play. `askMs`: com o jogo aberto, de quanto em quanto tempo se confirma que ainda dura. `outfits`: roupas só de assinantes, enquanto dura a assinatura; cada
-     * uma aparece `outfitMs` no tablet do Octávio.
+     * `keepDays`: dias que a assinatura vale sem resposta do Google Play. `askMs`: com o jogo aberto, de quanto em quanto tempo se confirma que ainda dura. `outfits`: roupas só de assinantes, uma por cada mês de apoio, por esta ordem;
+     * vestem-se enquanto dura a assinatura. `tiers`: medalha que cada uma traz, a partir desse mês. `countries`: roupas de países (countries.js) que o jogador escolhe em cada mês de apoio, e que ficam.
+     * `monthMs`: na fase de testes um mês dura 5 minutos, como nas compras de teste do Google Play; depois, conta-se pelo calendário. Cada roupa aparece `outfitMs` na janela do apoio.
      */
     CLUB: { on: !TESTS || SALE, product: 'clube', keepDays: 7, askMs: 60000,
-      outfits: ['astronauta', 'mergulhador', 'magico'], outfitMs: 3000,
+      outfits: ['mergulhador', 'magico', 'astronauta', 'cozinheiro', 'detetive', 'cavaleiro', 'vaqueiro', 'viking', 'robo', 'farao', 'dragao', 'galaxia'], outfitMs: 3000,
+      tiers: { 1: 'bronze', 2: 'prata', 3: 'ouro', 6: 'diamante', 12: 'lenda' }, countries: 10, monthMs: TESTS ? 5 * 60000 : 0,
       server: '', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
     /**
      * Modo herói (hero.js): salvamentos em série contra o tempo. Não conta para o ranking, os campeonatos nem o recorde.
@@ -198,7 +201,7 @@
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_1185', 'news_1184', 'news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
+    NEWS: ['news_1210', 'news_1200', 'news_1190', 'news_1185', 'news_1184', 'news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */
