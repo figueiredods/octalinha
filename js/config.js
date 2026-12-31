@@ -7,7 +7,7 @@
    */
   const TESTS = true;
   const config = {
-    VERSION: '1.18.1', TESTS,
+    VERSION: '1.18.2', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
