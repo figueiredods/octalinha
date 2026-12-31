@@ -68,8 +68,8 @@
       news_1184: 'Novidades: as roupas do Octávio passam a ganhar-se a jogar, também nesta versão de teste. A da época vem com 10 minutos de jogo num dia dentro das datas dela, em Menu > Prémios. O teu maior recorde aparece logo no menu e no perfil, também depois de reinstalares e entrares com a mesma conta Google, se o progresso estiver guardado na conta.',
       news_1180: 'Novidades: o Desafio do Octávio, igual para todos e novo todos os dias, a Viagem, com 50 níveis e objetivos, e imagens para partilhares os teus resultados. Joga-se tudo sem Internet, a série só se perde ao fim de 3 jogadas sem linha, há aspeto escuro e podes guardar o teu progresso na conta, em Menu > Ranking.',
       stuckFree: 'O Octávio liberta uma linha à tua escolha, sem anúncio. Os teus pontos continuam.', heroMoreFree: n => `Mais ${n} segundos, sem anúncio`, offlineHud: 'Offline: sem ranking', offlineHudClub: 'Offline: conta depois',
-      ledClub: 'JOGA SEM ANÚNCIOS|ROUPAS SÓ PARA O CLUBE|APOIA O CRIADOR DO JOGO', adClub: 'Clube do Octávio: roupas exclusivas, símbolo no ranking e sem anúncios',
-      clubDone: 'Compra feita. Obrigado!', clubPending: 'O pagamento está por confirmar. Fica tudo ativo assim que o Google Play o aceitar.', clubFail: 'A compra não foi concluída. Se o Google Play te cobrou, toca em "Já comprei: recuperar".', clubNotOwned: 'Não há nenhuma compra ativa na conta Google Play deste aparelho.', onceBuy: 'Tirar os anúncios', oncePrice: p => `Tirar os anúncios: ${p}`,
+      ledClub: 'JOGA SEM ANÚNCIOS|ROUPAS SÓ PARA APOIANTES|APOIA O CRIADOR DO JOGO', adClub: 'Super Apoiante: roupas exclusivas, símbolo no ranking e sem anúncios',
+      clubDone: 'Compra feita. Obrigado!', clubPending: 'O pagamento está por confirmar. Fica tudo ativo assim que o Google Play o aceitar.', clubFail: 'A compra não foi concluída. Se o Google Play te cobrou, toca em "Já comprei: recuperar".', clubNotOwned: 'Não há nenhuma compra ativa na conta Google Play deste aparelho.',
       ad: 'Publicidade', points: 'Pontos', record: 'RECORDE', newRecord: 'RECORDE!',
       ledTips: 'A PEÇA NOVA CABE SEMPRE|DESAFIO NOVO TODOS OS DIAS|NA DIAGONAL VALE MAIS|4 TABULEIROS, 17 MÚSICAS|7 SEGUIDOS LIMPAM A COR|MODO HERÓI: SALVA O OCTÁVIO',
       level: n => `Nível ${n}`, levelNote: (n, c) => `Nível ${n}: ${c} cores` + (n > 1 ? '. As linhas valem mais pontos' : ''), levelLabel: (n, c) => `Nível ${n}, ${c} cores`,
@@ -81,11 +81,11 @@
       
       
       
-      clubOnly: 'Clube', freeNow: 'Libertar uma linha', 
+      clubOnly: 'Super Apoiante', freeNow: 'Libertar uma linha', 
       
       
       
-      anual: 'Anual', mensal: 'Mensal', anualPrice: p => `Anual: ${p}`, mensalPrice: p => `Mensal: ${p}`, anualNote: 'Cobrado uma vez por ano, com renovação automática', mensalNote: 'Cobrado todos os meses, com renovação automática',
+      mensal: 'Apoiar todos os meses', mensalPrice: p => `Apoiar: ${p} por mês`, mensalNote: 'Cobrado todos os meses, com renovação automática. Cancelas quando quiseres',
       trialThen: (n, d, p) => `${n} dias grátis. A ${d} são cobrados ${p}, com renovação automática`,
       clubSoon: 'O apoio ainda não está disponível no teu país.', clubApp: 'O apoio faz-se na app Android, instalada pelo Google Play.', clubNone: 'O Google Play não está a responder. Verifica a ligação e tenta mais tarde.', 
       
@@ -107,7 +107,7 @@
       rankLevel: (n, all, l) => `Liga ${l}, ${n === OCTEN ? 'OcTEN, ' : ''}nível ${n} de ${all}`, rankLast: (p, n) => `Na ronda anterior: ${p}.º lugar no nível ${n}.`,
       rankEnds: (x, d) => `Fecho da ronda: ${x}\nContam os pontos feitos até ao fim do dia ${d}.`, rankClosing: (h, x, p) => `Esta ronda acabou. Os níveis mudam às ${h}, daqui a ${x}.\nOs teus pontos de hoje (${p}) já contam para a seguinte.`,
       rankMove: (up, down) => { const w = [up && (up === 1 ? 'sobe o 1.º' : `sobem os ${up} primeiros`), down && (down === 1 ? 'desce o último' : `descem os ${down} últimos`)].filter(Boolean).join(' e '); return w && `Com os jogadores de agora, ${w}.`; },
-      b_fundador: 'Fundador: joga desde os testes', b_mensal: 'Super Apoiante mensal', b_anual: 'Super Apoiante anual', 
+      b_fundador: 'Fundador: joga desde os testes', b_mensal: 'Super Apoiante', b_anual: 'Super Apoiante', 
       
       
       rankAway: 'Estás fora do ranking por não jogares há 4 semanas. Voltas quando fizeres pontos.', rankBanned: 'Foste retirado do ranking por pontos que não são possíveis a jogar. Se achas que é engano, escreve-nos pela página de apoio.',
@@ -189,8 +189,8 @@
       news_1184: 'What’s new: Octávio’s outfits are now earned by playing, in this test version too. The seasonal one takes 10 minutes of play on a day within its dates; see Menu > Prizes. Your highest record shows right away in the menu and in your profile, even after you reinstall the game and sign in with the same Google account, if your progress is saved to your account.',
       news_1180: 'What’s new: Octávio’s Challenge, the same for everyone and new every day, the Journey, with 50 levels and goals, and pictures to share your results. Everything can be played offline, your streak only ends after 3 moves without a line, there is a dark look, and you can save your progress to your account in Menu > Ranking.',
       stuckFree: 'Octávio clears a line of your choice, with no ad. You keep your points.', heroMoreFree: n => `${n} more seconds, no ad`, offlineHud: 'Offline: no ranking', offlineHudClub: 'Offline: counts later',
-      ledClub: 'PLAY WITH NO ADS|CLUB-ONLY OUTFITS|SUPPORT THE DEVELOPER', adClub: 'Octávio’s Club: exclusive outfits, a ranking badge, and no ads',
-      clubDone: 'Purchase complete. Thank you!', clubPending: 'Your payment is waiting for confirmation. Everything opens as soon as Google Play accepts it.', clubFail: 'The purchase was not completed. If Google Play charged you, tap "Already purchased: restore".', clubNotOwned: 'There is no active purchase on this device’s Google Play account.', onceBuy: 'Remove ads', oncePrice: p => `Remove ads: ${p}`,
+      ledClub: 'PLAY WITH NO ADS|SUPPORTER-ONLY OUTFITS|SUPPORT THE DEVELOPER', adClub: 'Super Supporter: exclusive outfits, a ranking badge, and no ads',
+      clubDone: 'Purchase complete. Thank you!', clubPending: 'Your payment is waiting for confirmation. Everything opens as soon as Google Play accepts it.', clubFail: 'The purchase was not completed. If Google Play charged you, tap "Already purchased: restore".', clubNotOwned: 'There is no active purchase on this device’s Google Play account.',
       ad: 'Advertisement', points: 'Points', record: 'RECORD', newRecord: 'RECORD!',
       ledTips: 'A NEW PIECE ALWAYS FITS|A NEW CHALLENGE EVERY DAY|DIAGONALS ARE WORTH MORE|4 BOARDS, 17 SONGS|7 IN A ROW CLEAR THE COLOR|HERO MODE: RESCUE OCTÁVIO',
       level: n => `Level ${n}`, levelNote: (n, c) => `Level ${n}: ${c} colors` + (n > 1 ? '. Lines are worth more points' : ''), levelLabel: (n, c) => `Level ${n}, ${c} colors`,
@@ -202,11 +202,11 @@
       
       
       
-      clubOnly: 'Club', freeNow: 'Clear a line', 
+      clubOnly: 'Super Supporter', freeNow: 'Clear a line', 
       
       
       
-      anual: 'Yearly', mensal: 'Monthly', anualPrice: p => `Yearly: ${p}`, mensalPrice: p => `Monthly: ${p}`, anualNote: 'Charged once a year, renews automatically', mensalNote: 'Charged every month, renews automatically',
+      mensal: 'Support every month', mensalPrice: p => `Support: ${p} a month`, mensalNote: 'Charged every month, renews automatically. Cancel anytime',
       trialThen: (n, d, p) => `${n} days free. On ${d} you are charged ${p}, and it renews automatically`,
       clubSoon: 'Support is not available in your country yet.', clubApp: 'You can support the game in the Android app, installed from Google Play.', clubNone: 'Google Play is not responding. Check your connection and try again later.', 
       
@@ -228,7 +228,7 @@
       rankLevel: (n, all, l) => `League ${l}, ${n === OCTEN ? 'OcTEN, ' : ''}level ${n} of ${all}`, rankLast: (p, n) => `Last round: place ${p} on level ${n}.`,
       rankEnds: (x, d) => `Round closes in: ${x}\nPoints count until the end of ${d}.`, rankClosing: (h, x, p) => `This round is over. Levels change at ${h}, in ${x}.\nYour points from today (${p}) already count for the next one.`,
       rankMove: (up, down) => { const w = [up && (up === 1 ? 'the top player moves up' : `the top ${up} move up`), down && (down === 1 ? 'the last one moves down' : `the last ${down} move down`)].filter(Boolean).join(' and '); return w && `With the current players, ${w}.`; },
-      b_fundador: 'Founder: playing since the tests', b_mensal: 'Monthly Super Supporter', b_anual: 'Yearly Super Supporter', 
+      b_fundador: 'Founder: playing since the tests', b_mensal: 'Super Supporter', b_anual: 'Super Supporter', 
       
       
       rankAway: 'You are out of the ranking because you have not played for 4 weeks. You return when you score points.', rankBanned: 'You were removed from the ranking for points that are not possible by playing. If you think this is a mistake, write to us from the support page.',
@@ -253,8 +253,8 @@
       invOver: 'That invitation or championship is no longer available.', invFull: 'You reached the limit: 100 friends and 20 players in each championship.', invMany: 'You have sent too many invitations or created too many championships today. Try again tomorrow.',
       // textos fixos do index.html
       club1: 'Three exclusive outfits for Octávio', club2: 'A badge next to your nickname in the ranking', club3: 'No ads: no ad spaces, and no videos for help', club4: 'Points you score offline also count for the ranking, if you reconnect before the round closes',
-      clubFree: 'The whole game is free: all 4 boards, the challenges, the Journey, hero mode, and all 17 songs.', onceT: 'No ads', onceText: 'A single purchase, no subscription, valid for as long as the game exists. Ad spaces disappear, and help is given without a video. It stays in your Google Play account and comes back if you change devices.', onceIn: 'You have no ads. Thank you!',
-      monthlyT: 'Super Supporter', clubLead: 'As a Super Supporter, you join Octávio’s Club and get:', clubOwned: 'Already purchased: restore', noAds: 'Play with no ads',
+      clubFree: 'The whole game is free: all 4 boards, the challenges, the Journey, hero mode, and all 17 songs.',
+      monthlyT: 'Super Supporter', clubLead: 'As a Super Supporter, you get:', clubOwned: 'Already purchased: restore', noAds: 'Play with no ads',
       clubTerms: 'Super Supporter is a subscription, charged by Google Play until you cancel, which you can do at any time. The benefits last while you support the game. The game may end one day, always with notice.',
       dark: 'Dark look', moving: 'Animations', toMenu: 'Back to the menu', journeyFullName: 'Octávio’s Journey', dailyNoteLong: 'You can play any day of this month, as often as you like: your best result is kept. Only your first try today counts for the ranking.',
       keepOn: 'Save progress to my account', keepNote: 'You can save your progress to your account: records, days in a row, doctor’s notes, outfits, hero mode, challenges, and Journey. If you change devices or uninstall the game, everything comes back when you sign in with the same Google account. Turn on the option below.',
@@ -305,7 +305,7 @@
       rank1: 'The points you score while connected to the Internet count for a ranking played in rounds, with 10 levels that open as more players join. Everyone starts on level 1. At the end of each round, the top players move up and the last ones move down. Level 10 is called OcTEN and has only 10 places.',
       nick: 'Choose your nickname', nickNote: '3 to 16 letters or numbers. Do not use your real name.',
       
-      join: 'Accept and join', rankNote: 'Each round you can move up or down one ranking level at most, and everyone starts again from zero. This is not the color level you pick in the game. ★ founder, ◆ monthly Super Supporter, ♛ yearly Super Supporter. Use the flag to report an offensive nickname.',
+      join: 'Accept and join', rankNote: 'Each round you can move up or down one ranking level at most, and everyone starts again from zero. This is not the color level you pick in the game. ★ founder', rankNoteClub: ', ◆ Super Supporter', rankNoteFlag: '. Use the flag to report an offensive nickname.',
       friends: 'Friends', friendsT: 'Friends and championships', friendNeed: 'Invite friends by nickname, see which level they are on, and play championships of your own. First you need a nickname, which you create when you join the ranking.',
       friendGo: 'Create my nickname', invitesT: 'Invitations for you', friendNone: 'You have no friends here yet. Ask for their nicknames and invite them.',
       cupsT: 'Championships', cupNote: 'Everyone in the same table, without levels. Everyone starts from zero when they join. You can be in two at a time: one you create and one you are invited to.', cupNew: 'New championship', cupCreate: 'Create',

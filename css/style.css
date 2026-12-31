@@ -256,7 +256,6 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 #map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 16px; }
 #map button { min-height: 48px; margin: 0; padding: 2px 0; line-height: 1.1; }
 #map [aria-pressed=true] { background: #0f7680; color: #fff; }
-#onceBox { margin-bottom: 6px; }
 
 /* Aspeto escuro (look.js): só cores */
 .dark, .dark body { background: #0b2430; color: #e4f1ef; }
