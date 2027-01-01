@@ -146,6 +146,8 @@ progress::-moz-progress-bar { background: #128a80; }
 #dangers .off canvas { filter: grayscale(1); opacity: .45; }
 input[type=text] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid #d39a4e; border-radius: 14px; background: #fff; font: inherit; font-size: 18px; color: inherit; user-select: text; -webkit-user-select: text; }
 #nickNote { margin-bottom: 14px; }
+#codeBtn { min-height: 44px; background: none; box-shadow: none; font-size: 14px; font-weight: 500; text-decoration: underline; }
+#codeForm { margin-bottom: 10px; } #code { margin: 6px 0 8px; }
 .badge { width: 22px; height: 22px; flex: none; margin-left: 5px; vertical-align: -5px; }
 #rankMsg:empty, #helloMsg:empty, #friendMsg:empty, #rankInfo:empty { display: none; }
 #rankMsg, #helloMsg, #friendMsg { text-align: center; font-weight: 600; }

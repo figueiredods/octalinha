@@ -9,7 +9,7 @@
   /** Venda do Super Apoiante. Na fase de testes, true só para experimentar a compra no teste interno, nunca para o teste fechado; no lançamento fica sempre ligada. */
   const SALE = false;
   const config = {
-    VERSION: '1.25.0', TESTS,
+    VERSION: '1.25.2', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
@@ -209,7 +209,7 @@
      * de `checkMs` em `checkMs` com pontos por confirmar, de `idleMs` em `idleMs` sem eles e de `retryMs` em `retryMs` sem ligação.
      * `timeoutMs`: tempo máximo à espera da resposta.
      */
-    ONLINE: { syncMs: 60000, checkMs: 10000, idleMs: 30000, retryMs: 15000, timeoutMs: 5000 },
+    ONLINE: { syncMs: 60000, checkMs: 10000, idleMs: 30000, retryMs: 15000, timeoutMs: 5000, rankMs: 4000 },
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
