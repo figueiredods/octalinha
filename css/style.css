@@ -135,7 +135,7 @@ input[type=text] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px s
 /* A janela do ranking é comprida: a mensagem fica sempre à vista no topo, mesmo com a página corrida. */
 #rankMsg { position: sticky; top: -8px; z-index: 1; padding: 8px 10px; border-radius: 12px; background: #ffe9b0; color: #0d3a47; }
 #nickMsg, #renameMsg { margin: 12px 0 8px; padding: 10px 12px; border-radius: 12px; background: #ffdcd3; color: #8f1d2c; text-align: center; font-weight: 600; }
-#nickMsg:empty, #renameMsg:empty, #rankMine:empty, #rankOld:empty { display: none; }
+#nickMsg:empty, #renameMsg:empty, #rankMine:empty, #rankGoal:empty, #rankOld:empty { display: none; }
 #rankTime { margin: 0; text-align: center; font-weight: 600; }
 #rankTime:empty { display: none; }
 dialog .google { display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #747775; background: #fff; color: #1f1f1f; }
@@ -157,6 +157,7 @@ dialog .google { display: flex; align-items: center; justify-content: center; ga
 #cupName { margin-bottom: 8px; }
 .ranks { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .ranks li { display: grid; grid-template: "place pic name name flag" auto "place pic pts marks flag" auto / 24px 44px auto minmax(0, 1fr) 36px; column-gap: 5px; align-content: center; align-items: center; min-height: 48px; padding: 3px 0 3px 8px; border-radius: 12px; background: #fbeac6; }
+.ranks li[data-zone] { grid-template: "place pic name name flag" auto "place pic pts marks flag" auto "place pic zone zone flag" auto / 24px 44px auto minmax(0, 1fr) 36px; }
 .ranks li::before { content: none; }
 .ranks li.me:not(.ouro, .prata, .bronze) { background: #0f7680; color: #fff; font-weight: 700; }
 /* Medalhas dos três primeiros. A linha do próprio jogador mantém-se reconhecível pelo contorno. */
@@ -172,6 +173,10 @@ dialog .google { display: flex; align-items: center; justify-content: center; ga
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath d='M6 28 3 9l10 7 8-13 8 13 10-7-3 19z' fill='%23ffb300' stroke='%237a3d00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23e8455a'/%3E%3C/svg%3E") center / contain no-repeat; }
 .ranks b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
 .ranks .marks { display: flex; flex: none; }
+.ranks .zone { grid-area: zone; justify-self: start; margin-top: 2px; padding: 1px 6px; border-radius: 9px; background: #17653a; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.ranks .zone.down { background: #96303a; }
+#rankBar { margin: 6px 0; }
+#rankGoal { font-weight: 600; text-align: center; }
 /* A alcunha fica com a linha toda e os pontos e os símbolos por baixo: ao lado, não cabia (a janela é estreita também nos tablets). */
 .ranks .place { grid-area: place; } .ranks .pic { grid-area: pic; } .ranks .flag { grid-area: flag; } .ranks .who { display: contents; }
 .ranks b { grid-area: name; line-height: 1.25; } .ranks .marks { grid-area: marks; }

@@ -9,7 +9,7 @@
   /** Venda do Super Apoiante. Na fase de testes, true só numa versão para o teste interno, nunca para o teste fechado; no lançamento fica sempre ligada. */
   const SALE = false;
   const config = {
-    VERSION: '1.22.0', TESTS,
+    VERSION: '1.23.2', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
@@ -201,7 +201,7 @@
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_1210', 'news_1200', 'news_1190', 'news_1185', 'news_1184', 'news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
+    NEWS: ['news_1230', 'news_1210', 'news_1200', 'news_1190', 'news_1185', 'news_1184', 'news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */
