@@ -21,6 +21,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 @keyframes ring { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: 16deg; } 40%, 80% { rotate: -16deg; } }
 #bellCount { position: absolute; right: -5px; top: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; font: 700 13px/20px Fredoka, sans-serif; color: #fff; background: #c02f45; }
 #bellCount:empty { display: none; }
+/* O nível, desenhado no placar (view.js): aqui fica só a área de toque. */
+#levelBtn { position: fixed; height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; }
+#levelBtn[hidden] { display: none; }
 button:active { translate: 0 2px; }
 :focus-visible { outline: 3px solid #ff6b57; outline-offset: 2px; }
 
@@ -53,6 +56,21 @@ fieldset { margin: 18px 0 8px; padding: 0; border: 0; }
 legend { padding: 0; font-weight: 600; }
 #levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 #levels button { min-height: 44px; margin-top: 6px; }
+#levelPick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#levelPick button { min-height: 56px; margin-top: 4px; font-size: 22px; }
+#customArt { display: block; width: 240px; max-width: 100%; margin: 0 auto; border-radius: 18px; }
+/* O Octávio fica à vista enquanto se escolhem as cores. */
+#customTop { position: sticky; top: -22px; z-index: 1; margin: 0 -22px 10px; padding: 8px 22px; background: #fff6e2; }
+@media (max-height: 640px) { #customArt { width: 190px; } }
+#customParts, #customStyles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#customStyles[hidden] { display: none; }
+#customParts button, #customStyles button { width: auto; min-height: 44px; margin: 0; padding: 0 12px; font-size: 15px; }
+#customParts .all { flex: 1 0 100%; }
+#customParts .arm { flex: 1 0 calc(25% - 6px); }
+#customStyles { padding-top: 10px; border-top: 1px solid #e8d3a4; }
+#customColors { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+#customColors button { min-height: 44px; margin: 0; padding: 0; border: 2px solid rgba(20, 30, 50, .3); border-radius: 50%; aspect-ratio: 1; }
+#customColors [aria-pressed=true] { box-shadow: 0 0 0 3px #fff6e2, 0 0 0 6px #0f7680; }
 #boards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 #boards button { min-height: 66px; margin-top: 6px; padding: 5px 0; display: grid; place-items: center; gap: 4px; }
 #boards .shape { width: 34px; height: 34px; }
@@ -61,7 +79,7 @@ legend { padding: 0; font-weight: 600; }
 #boards button { position: relative; }
 #langs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 #langs button { min-height: 44px; }
-#levels [aria-pressed=true], #boards [aria-pressed=true], #langs [aria-pressed=true] { background: #0f7680; color: #fff; }
+#levels [aria-pressed=true], #levelPick [aria-pressed=true], #customParts [aria-pressed=true], #customStyles [aria-pressed=true], #boards [aria-pressed=true], #langs [aria-pressed=true] { background: #0f7680; color: #fff; }
 label { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; }
 input[type=checkbox] { appearance: none; width: 52px; height: 30px; margin: 0; border-radius: 15px; background: #c9b78f; position: relative; cursor: pointer; transition: background .15s; }
 input[type=checkbox]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: translate .15s; }
@@ -87,6 +105,7 @@ progress { appearance: none; -webkit-appearance: none; display: block; width: 10
 progress::-webkit-progress-bar { background: #e8d3a4; }
 progress::-webkit-progress-value { background: #128a80; }
 progress::-moz-progress-bar { background: #128a80; }
+#customBtn { min-height: 54px; margin: 16px 0 22px; font-size: 18px; background: #6d35c4; color: #fff; box-shadow: 0 4px 0 #47208a; }
 .wardrobe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .wardrobe button { min-height: 0; margin: 0; padding: 0 0 8px; overflow: hidden; font-size: 14px; line-height: 1.2; display: flex; flex-direction: column; justify-content: flex-start; }
 .wardrobe canvas { width: 100%; height: auto; margin-bottom: 6px; }
@@ -110,6 +129,8 @@ progress::-moz-progress-bar { background: #128a80; }
 #clubBuy button { padding: 8px 12px; }
 #clubBuy small { font-size: 13px; font-weight: 500; line-height: 1.25; }
 #clubBuy small:empty, #clubMsg:empty { display: none; }
+/* Onde se personaliza o Octávio, para quem acabou de apoiar. */
+.where { margin: 10px 0 14px; padding: 10px 14px; border: 2px solid #6d35c4; border-radius: 14px; text-align: center; font-size: 16px; font-weight: 600; }
 #clubMsg { text-align: center; font-weight: 600; }
 #heroBtn small, #newBtn small, #moreBtn small { display: block; font-size: 13px; font-weight: 500; color: #47646c; }
 #clubManage { display: block; padding: 12px; text-align: center; font-weight: 600; }
@@ -125,10 +146,7 @@ progress::-moz-progress-bar { background: #128a80; }
 #dangers .off canvas { filter: grayscale(1); opacity: .45; }
 input[type=text] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid #d39a4e; border-radius: 14px; background: #fff; font: inherit; font-size: 18px; color: inherit; user-select: text; -webkit-user-select: text; }
 #nickNote { margin-bottom: 14px; }
-.badge { display: inline-block; width: 20px; height: 20px; flex: none; margin-left: 5px; vertical-align: -4px; font: 700 13px/20px sans-serif; text-align: center; color: #fff; background: #b8740a;
-  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
-.badge.mensal { background: #2467c9; }
-.badge.anual { background: #8a3bb5; }
+.badge { width: 22px; height: 22px; flex: none; margin-left: 5px; vertical-align: -5px; }
 #rankMsg:empty, #helloMsg:empty, #friendMsg:empty, #rankInfo:empty { display: none; }
 #rankMsg, #helloMsg, #friendMsg { text-align: center; font-weight: 600; }
 #rankInfo, #rankTime { white-space: pre-line; }
@@ -299,7 +317,10 @@ select { min-height: 48px; padding: 0 10px; border: 2px solid #d39a4e; border-ra
 .dark #newsList .new { color: #e4f1ef; }
 .dark a { color: #6fdccd; }
 .dark .big, .dark #questStars { color: #ffd84a; }
-.dark #levels [aria-pressed=true], .dark #boards [aria-pressed=true], .dark #langs [aria-pressed=true], .dark #wardrobe [aria-pressed=true], .dark #countriesList [aria-pressed=true], .dark #map [aria-pressed=true], .dark #calendar .done { background: #0f7680; color: #fff; }
+.dark .where { border-color: #a98af0; }
+.dark #customTop { background: #12303d; }
+.dark #customColors [aria-pressed=true] { box-shadow: 0 0 0 3px #12303d, 0 0 0 6px #35c4b5; }
+.dark #levels [aria-pressed=true], .dark #levelPick [aria-pressed=true], .dark #customParts [aria-pressed=true], .dark #customStyles [aria-pressed=true], .dark #boards [aria-pressed=true], .dark #langs [aria-pressed=true], .dark #wardrobe [aria-pressed=true], .dark #countriesList [aria-pressed=true], .dark #map [aria-pressed=true], .dark #calendar .done { background: #0f7680; color: #fff; }
 .dark #dangers div { background: #23495a; }
 .dark progress, .dark progress::-webkit-progress-bar { background: #23495a; }
 .dark progress::-webkit-progress-value { background: #35c4b5; }

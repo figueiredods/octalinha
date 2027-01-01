@@ -2,14 +2,14 @@
 (function (g) {
   'use strict';
   /**
-   * Fase de testes: nada à venda e rondas de um dia. As roupas ganham-se como no lançamento.
+   * Fase de testes: nada à venda, rondas de um dia e as vantagens do Super Apoiante abertas a todos (CLUB.trial). As outras roupas ganham-se como no lançamento.
    * **No lançamento passa a false**, junto com `select ranking.lancar();` no servidor.
    */
   const TESTS = true;
-  /** Venda do Super Apoiante. Na fase de testes, true só numa versão para o teste interno, nunca para o teste fechado; no lançamento fica sempre ligada. */
+  /** Venda do Super Apoiante. Na fase de testes, true só para experimentar a compra no teste interno, nunca para o teste fechado; no lançamento fica sempre ligada. */
   const SALE = false;
   const config = {
-    VERSION: '1.23.2', TESTS,
+    VERSION: '1.25.0', TESTS,
     /**
      * Formatos do tabuleiro ('#' = casa, '.' = vazio). Qualquer um tem de permitir linhas de 5 a 8 nas quatro
      * direções, como o quadrado original (verificado em tests/core.test.js). O primeiro é o principal; estão por ordem de dificuldade, que é também a do menu.
@@ -172,14 +172,26 @@
      * Regras em club.js, janela em shop.js, confirmação da assinatura em supabase/functions/.
      * Na app: "Apoia o criador do jogo"; quem assina é Super Apoiante. Os preços e os países definem-se na Play Console. Todo o jogo é grátis.
      * `on`: com false não há venda. Desligado na fase de testes (TESTS), a não ser com SALE; para o público, só com a compra a funcionar.
+     * `trial`: fase de testes sem venda: todos são Super Apoiantes, com tudo aberto, só para experimentar. `testFrom` e `testDays`: quem completar esses dias seguidos, contados desde essa data, fica
+     * Super Apoiante sem pagar depois do lançamento; quem decide é o servidor (`inicio_teste` e `dias_teste` em supabase/ranking.sql).
      * `keepDays`: dias que a assinatura vale sem resposta do Google Play. `askMs`: com o jogo aberto, de quanto em quanto tempo se confirma que ainda dura. `outfits`: roupas só de assinantes, uma por cada mês de apoio, por esta ordem;
      * vestem-se enquanto dura a assinatura. `tiers`: medalha que cada uma traz, a partir desse mês. `countries`: roupas de países (countries.js) que o jogador escolhe em cada mês de apoio, e que ficam.
      * `monthMs`: na fase de testes um mês dura 5 minutos, como nas compras de teste do Google Play; depois, conta-se pelo calendário. Cada roupa aparece `outfitMs` na janela do apoio.
      */
-    CLUB: { on: !TESTS || SALE, product: 'clube', keepDays: 7, askMs: 60000,
+    CLUB: { on: !TESTS || SALE, trial: TESTS && !SALE, testFrom: '2027-01-04', testDays: 14, product: 'clube', keepDays: 7, askMs: 60000,
       outfits: ['mergulhador', 'magico', 'astronauta', 'cozinheiro', 'detetive', 'cavaleiro', 'vaqueiro', 'viking', 'robo', 'farao', 'dragao', 'galaxia'], outfitMs: 3000,
       tiers: { 1: 'bronze', 2: 'prata', 3: 'ouro', 6: 'diamante', 12: 'lenda' }, countries: 10, monthMs: TESTS ? 5 * 60000 : 0,
       server: '', manage: 'https://play.google.com/store/account/subscriptions?sku=clube&package=com.octalinha.jogo' },
+    /**
+     * Octávio personalizado, só de quem apoia (persona.js). A posição na lista é o que se guarda: só se acrescenta no fim, até 16 por lista, e nunca se muda a ordem.
+     * O primeiro de cada lista é o original. Nomes em i18n.js (c_, mouth_ e hair_).
+     */
+    PERSONA: {
+      COLORS: [{ id: 'original' }, { id: 'vermelho', hex: '#e5323f' }, { id: 'laranja', hex: '#ff8a1f' }, { id: 'amarelo', hex: '#ffcf33' }, { id: 'verde', hex: '#35b84b' }, { id: 'turquesa', hex: '#1fc4b8' },
+        { id: 'azul', hex: '#2f7dff' }, { id: 'roxo', hex: '#8a4be0' }, { id: 'rosa', hex: '#ff6fb5' }, { id: 'castanho', hex: '#8a5228' }, { id: 'branco', hex: '#f4f4f0' }, { id: 'cinzento', hex: '#8a97a3' }, { id: 'preto', hex: '#2b2a33' }],
+      MOUTHS: ['sorriso', 'gargalhada', 'lingua', 'labios', 'dentes'],
+      HAIRS: ['nenhum', 'curto', 'comprido', 'caracois', 'crista', 'totos'],
+    },
     /**
      * Modo herói (hero.js): salvamentos em série contra o tempo. Não conta para o ranking, os campeonatos nem o recorde.
      * `seconds` e `goals`: tempo e meta por nível de cores; a meta sobe `growth` a cada salvamento, e a cada `colorEvery` entra mais uma cor.
@@ -201,7 +213,7 @@
     /** Campeonatos entre amigos: duração em semanas (acabam ao domingo). Convites novos: procurados ao abrir o menu, no máximo uma vez por `pollMs`, e a jogar de `playPollMs` em `playPollMs`. */
     FRIENDS: { weeks: [1, 2, 4], pollMs: 60000, playPollMs: 5 * 60000 },
     /** Novidades mostradas a todos no sino, da mais recente para a mais antiga. Textos em i18n.js, com o mesmo nome. */
-    NEWS: ['news_1230', 'news_1210', 'news_1200', 'news_1190', 'news_1185', 'news_1184', 'news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
+    NEWS: ['news_1250', 'news_1240', 'news_1230', 'news_1210', 'news_1200', 'news_1190', 'news_1185', 'news_1184', 'news_1180', 'news_1170', 'news_1150', 'news_1140', 'news_180', 'news_170', 'news_160', 'news_150'],
     /** Páginas publicadas: na app, a privacidade abre aqui, no browser, e o jogo fica como está. */
     SITE: 'https://figueiredods.github.io/octalinha/',
     /** Métricas anónimas (ver supabase/metricas.sql). A chave é pública: só permite inserir. Vazio = não envia. */

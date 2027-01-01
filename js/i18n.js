@@ -30,6 +30,19 @@
       zoneUp: '▲ Sobe', zoneDown: '▼ Desce',
       goal: (z, n, need, safe, up) => { const next = n + 1 === OCTEN ? 'o OcTEN' : `o nível ${n + 1}`; return z > 0 ? `Estás entre os que sobem! Mantém o lugar até ao fecho e passas para ${next}.` : (z < 0 ? `Estás entre os que descem. ${safe === '0' ? '' : `Pontos que faltam para saíres daí: ${safe}${up ? `; para subires: ${need}` : ''}.`}`.trim() : up ? `Pontos que faltam para subires para ${next}: ${need}.` : 'Estás a salvo da descida.'); },
       goalMorning: (z, n, h) => (z > 0 ? `Pelos pontos da ronda anterior, às ${h} sobes para ${n + 1 === OCTEN ? 'o OcTEN' : `o nível ${n + 1}`}!` : z < 0 ? `Pelos pontos da ronda anterior, às ${h} desces para o nível ${n - 1}.` : `Pelos pontos da ronda anterior, ficas no nível ${n}.`) + ` As marcas na lista mostram quem muda de nível às ${h}.`,
+      c_original: 'Original', c_vermelho: 'Vermelho', c_laranja: 'Laranja', c_amarelo: 'Amarelo', c_verde: 'Verde', c_turquesa: 'Turquesa', c_azul: 'Azul', c_roxo: 'Roxo', c_rosa: 'Cor-de-rosa', c_castanho: 'Castanho', c_branco: 'Branco', c_cinzento: 'Cinzento', c_preto: 'Preto',
+      mouth_sorriso: 'Sorriso', mouth_gargalhada: 'Gargalhada', mouth_lingua: 'Língua de fora', mouth_labios: 'Lábios', mouth_dentes: 'Dentes',
+      hair_nenhum: 'Sem cabelo', hair_curto: 'Curto', hair_comprido: 'Comprido', hair_caracois: 'Caracóis', hair_crista: 'Crista', hair_totos: 'Totós',
+      part_skin: 'Cabeça', part_arms: 'Todos os tentáculos', part_eyes: 'Olhos', part_mouth: 'Boca', part_hair: 'Cabelo',
+      partArm: n => `Tentáculo ${n}`, customSave: 'Guardar', customClub: 'Apoiar para guardar', customKeep: 'Os tentáculos contam-se da esquerda para a direita. A medalha e a roupa continuam no Octávio. O teu aspeto vê-se no jogo e no ranking enquanto apoiares.', customTry: 'Experimenta à vontade. Guardar é uma vantagem de quem é Super Apoiante.',
+      levelChange: n => `Nível ${n}: mudar de nível`, b_medal: tier => `Super Apoiante: medalha ${tier}`,
+      news_1250: 'Novidades: durante o teste tens abertas todas as vantagens do Super Apoiante: as roupas dele, as dos países, o Octávio personalizado e jogar sem anúncios. Estão em Menu > Prémios. Se jogares 10 minutos por dia em 14 dias seguidos, a contar de 4 de janeiro, com a conta Google e uma alcunha no ranking, ficas Super Apoiante depois do lançamento, sem pagar, enquanto o jogo existir. Os teus dias estão em Menu > Prémios.',
+      trialT: 'Super Apoiante: tudo aberto durante o teste', trialNote: 'As roupas do Super Apoiante e dos países estão abertas só durante o teste. Quem completar os 14 dias volta a recebê-las depois do lançamento: todos os meses, 10 países à escolha e, nos primeiros 12, uma roupa.',
+      testDone: n => `Teste completo: ${n} dias seguidos! Depois do lançamento ficas Super Apoiante, sem pagar, enquanto o jogo existir.`, testJoin: n => `Teste: os teus dias ainda não contam. Entra no ranking, em Menu > Ranking, para chegares aos ${n} dias seguidos e ficares Super Apoiante sem pagar.`,
+      testSoon: (d, n) => `Teste: a contagem dos ${n} dias seguidos começa a ${d}.`, testOn: (n, all) => `Teste: ${n} de ${all} dias seguidos, com 10 minutos por dia. Se falhares um dia, a contagem recomeça, mesmo com atestado.`,
+      clubIn: 'És Super Apoiante. Obrigado!', clubGift: 'És Super Apoiante por teres completado o teste. Não pagas nada, enquanto o jogo existir. Obrigado!',
+      customTest: 'Os tentáculos contam-se da esquerda para a direita. Durante o teste podes guardar o teu aspeto, que se vê no jogo e no ranking.', customGift: 'Os tentáculos contam-se da esquerda para a direita. A medalha e a roupa continuam no Octávio. O teu aspeto vê-se no jogo e no ranking.',
+      news_1240: 'Novidades: podes mudar de nível a meio da partida, no botão do nível, ao lado do Octávio. A sugestão de subir de nível aparece no máximo uma vez por partida, e só se desliga nas opções do menu. Quem ajuda a testar o jogo tem agora um coração ao lado da alcunha, no ranking: é o meu obrigado.',
       news_1230: 'Novidades: o ranking mostra quem está a subir e a descer de nível, e quantos pontos te faltam para subires. Nesta fase de testes, os níveis mudam todos os dias: Menu > Ranking. O recorde à vista passa a ser a tua maior pontuação em todo o jogo; o de cada tabuleiro está no Perfil.',
       news_1210: 'Novidades: exemplos no tabuleiro, em Menu > Mais > Como jogar. Mostram as linhas na horizontal, na vertical e na diagonal, e o que sai com 5, 6 ou 7 seguidos da mesma cor. A tua partida fica guardada enquanto os vês.',
       lessonTurn: 'Toca na peça para a rodar', lessonDrop: 'Agora arrasta-a para a linha', lessonDone: 'Já sabes jogar!', recordIs: p => `Recorde ${p}`,
@@ -120,7 +133,7 @@
       rankLevel: (n, all, l) => `Liga ${l}, ${n === OCTEN ? 'OcTEN, ' : ''}nível ${n} de ${all}`, rankLast: (p, n) => `Na ronda anterior: ${p}.º lugar no nível ${n}.`,
       rankEnds: (x, d) => `Fecho da ronda: ${x}\nContam os pontos feitos até ao fim do dia ${d}.`, rankClosing: (h, x, p) => `Esta ronda acabou. Os níveis mudam às ${h}, daqui a ${x}.\nOs teus pontos de hoje (${p}) já contam para a seguinte.`,
       rankMove: (up, down) => { const w = [up && (up === 1 ? 'sobe o 1.º' : `sobem os ${up} primeiros`), down && (down === 1 ? 'desce o último' : `descem os ${down} últimos`)].filter(Boolean).join(' e '); return w && `Com os jogadores de agora, ${w}.`; },
-      b_fundador: 'Fundador: joga desde os testes', b_mensal: 'Super Apoiante', b_anual: 'Super Apoiante', 
+      b_fundador: 'Coração de agradecimento: ajudou a testar o jogo', 
       
       
       rankAway: 'Estás fora do ranking por não jogares há 4 semanas. Voltas quando fizeres pontos.', rankBanned: 'Foste retirado do ranking por pontos que não são possíveis a jogar. Se achas que é engano, escreve-nos pela página de apoio.',
@@ -165,6 +178,22 @@
       zoneUp: '▲ Up', zoneDown: '▼ Down',
       goal: (z, n, need, safe, up) => { const next = n + 1 === OCTEN ? 'OcTEN' : `level ${n + 1}`; return z > 0 ? `You’re among those moving up! Keep your place until the round closes to reach ${next}.` : (z < 0 ? `You’re among those moving down. ${safe === '0' ? '' : `Points needed to get out: ${safe}${up ? `; to move up: ${need}` : ''}.`}`.trim() : up ? `Points needed to move up to ${next}: ${need}.` : 'You’re safe from moving down.'); },
       goalMorning: (z, n, h) => (z > 0 ? `Based on the previous round, you move up to ${n + 1 === OCTEN ? 'OcTEN' : `level ${n + 1}`} at ${h}!` : z < 0 ? `Based on the previous round, you move down to level ${n - 1} at ${h}.` : `Based on the previous round, you stay at level ${n}.`) + ` The marks on the list show who changes level at ${h}.`,
+      c_original: 'Original', c_vermelho: 'Red', c_laranja: 'Orange', c_amarelo: 'Yellow', c_verde: 'Green', c_turquesa: 'Turquoise', c_azul: 'Blue', c_roxo: 'Purple', c_rosa: 'Pink', c_castanho: 'Brown', c_branco: 'White', c_cinzento: 'Gray', c_preto: 'Black',
+      mouth_sorriso: 'Smile', mouth_gargalhada: 'Big laugh', mouth_lingua: 'Tongue out', mouth_labios: 'Lips', mouth_dentes: 'Teeth',
+      hair_nenhum: 'No hair', hair_curto: 'Short', hair_comprido: 'Long', hair_caracois: 'Curly', hair_crista: 'Mohawk', hair_totos: 'Pigtails',
+      part_skin: 'Head', part_arms: 'All tentacles', part_eyes: 'Eyes', part_mouth: 'Mouth', part_hair: 'Hair',
+      partArm: n => `Tentacle ${n}`, customSave: 'Save', customClub: 'Support to save', customKeep: 'Tentacles are counted from left to right. Octávio keeps his medal and his outfit. Your look shows in the game and in the ranking while you support the game.', customTry: 'Try anything you like. Saving is a Super Supporter benefit.',
+      levelChange: n => `Level ${n}: change level`, b_medal: tier => `Super Supporter: ${tier} medal`,
+      news_1250: 'What’s new: during the test, every Super Supporter benefit is open to you: the Super Supporter outfits, the country outfits, a customized Octávio, and no ads. You will find them in Menu > Prizes. If you play 10 minutes a day, 14 days in a row, counting from January 4, with your Google account and a nickname in the ranking, you become a Super Supporter after the launch, free of charge, for as long as the game exists. Your days are in Menu > Prizes.',
+      trialT: 'Super Supporter: everything open during the test', trialNote: 'Super Supporter and country outfits are open only during the test. If you complete the 14 days, you get them again after the launch: 10 countries of your choice every month and, for the first 12 months, one outfit a month.',
+      testDone: n => `Test complete: ${n} days in a row! After the launch you become a Super Supporter, free of charge, for as long as the game exists.`, testJoin: n => `Test: your days do not count yet. Join the ranking in Menu > Ranking to reach ${n} days in a row and become a Super Supporter free of charge.`,
+      testSoon: (d, n) => `Test: the count of ${n} days in a row starts on ${d}.`, testOn: (n, all) => `Test: ${n} of ${all} days in a row, with 10 minutes a day. If you miss a day, the count starts over, even with a doctor’s note.`,
+      clubGift: 'You are a Super Supporter because you completed the test. You pay nothing, for as long as the game exists. Thank you!',
+      customTest: 'Tentacles are counted from left to right. During the test you can save your look, which shows in the game and in the ranking.', customGift: 'Tentacles are counted from left to right. Octávio keeps his medal and his outfit. Your look shows in the game and in the ranking.',
+      news_1240: 'What’s new: you can change levels in the middle of a game with the level button next to Octávio. The suggestion to move up a level appears at most once per game and can only be turned off in the menu options. Everyone who helps test the game now has a heart next to their nickname in the ranking: it is my thank-you.',
+      levelH: 'Change level', levelKeep: 'Your game goes on with the same board and the same points. On a lower level, the colors that leave are replaced by the ones that stay.',
+      customT: 'Customize Octávio', customParts: 'Part of Octávio', customStyles: 'Style', customColors: 'Color', customReset: 'Back to the original',
+      club6: 'Octávio just the way you like him: the color of his head, of each tentacle, of his eyes and mouth, and hair',
       news_1230: 'What’s new: the ranking shows who is moving up and down a level, and how many points you need to move up. During this test phase, levels change every day: Menu > Ranking. The record on screen is now your highest score in the whole game; the one for each board is in your Profile.',
       news_1210: 'What’s new: examples on the board, in Menu > More > How to play. They show horizontal, vertical, and diagonal lines, and what clears with 5, 6, or 7 of the same color in a row. Your game is saved while you watch them.',
       lessonTurn: 'Tap the piece to rotate it', lessonDrop: 'Now drag it into the line', lessonDone: 'You know how to play!', recordIs: p => `Record ${p}`,
@@ -257,7 +286,7 @@
       rankLevel: (n, all, l) => `League ${l}, ${n === OCTEN ? 'OcTEN, ' : ''}level ${n} of ${all}`, rankLast: (p, n) => `Last round: place ${p} on level ${n}.`,
       rankEnds: (x, d) => `Round closes in: ${x}\nPoints count until the end of ${d}.`, rankClosing: (h, x, p) => `This round is over. Levels change at ${h}, in ${x}.\nYour points from today (${p}) already count for the next one.`,
       rankMove: (up, down) => { const w = [up && (up === 1 ? 'the top player moves up' : `the top ${up} move up`), down && (down === 1 ? 'the last one moves down' : `the last ${down} move down`)].filter(Boolean).join(' and '); return w && `With the current players, ${w}.`; },
-      b_fundador: 'Founder: playing since the tests', b_mensal: 'Super Supporter', b_anual: 'Super Supporter', 
+      b_fundador: 'Thank-you heart: helped test the game', 
       
       
       rankAway: 'You are out of the ranking because you have not played for 4 weeks. You return when you score points.', rankBanned: 'You were removed from the ranking for points that are not possible by playing. If you think this is a mistake, write to us from the support page.',
@@ -284,24 +313,27 @@
       nickNone: 'There is no player with that nickname.', nickSelf: 'That is your own nickname.', invRefused: 'That player does not want to receive this invitation.', invTwice: 'That player is already on the list or has already been invited.',
       invOver: 'That invitation or championship is no longer available.', invFull: 'You reached the limit: 100 friends and 20 players in each championship.', invMany: 'You have sent too many invitations or created too many championships today. Try again tomorrow.',
       // textos fixos do index.html
-      club1: 'A surprise outfit each month, for the first 12 months, with a bronze, silver, gold, diamond, or legend medal. You wear them while you support the game, and your months add up even if you take a break', club5: '10 country outfits of your choice each month, until you have all 195. They stay yours even if you stop supporting', packPick: 'Choose countries', countriesT0: 'Choose your countries', countriesNote: 'You cannot swap them later. Any you leave for later are not lost: choose them in Prizes, where you also put them on.', countriesFind: 'Search for a country', countriesNone: 'No country with that name.', countriesBack: 'Choose later', club2: 'A badge next to your nickname in the ranking', club3: 'No ads: no ad spaces, and no videos for help', club4: 'Points you score offline also count for the ranking, if you reconnect before the round closes',
+      club1: 'A surprise outfit each month, for the first 12 months, with a bronze, silver, gold, diamond, or legend medal. You wear them while you support the game, and your months add up even if you take a break', club5: '10 country outfits of your choice each month, until you have all 196. They stay yours even if you stop supporting', packPick: 'Choose countries', countriesT0: 'Choose your countries', countriesNote: 'You cannot swap them later. Any you leave for later are not lost: choose them in Prizes, where you also put them on.', countriesFind: 'Search for a country', countriesNone: 'No country with that name.', countriesBack: 'Choose later', club2: 'A medal on Octávio and next to your nickname in the ranking: bronze, silver, gold, diamond, and legend, depending on your months of support', club3: 'No ads: no ad spaces, and no videos for help', club4: 'Points you score offline also count for the ranking, if you reconnect before the round closes',
       clubFree: 'The whole game is free: all 4 boards, the challenges, the Journey, hero mode, and all 17 songs.',
       monthlyT: 'Super Supporter', clubLead: 'As a Super Supporter, you get:', clubOwned: 'Already purchased: restore', noAds: 'Play with no ads',
       clubTerms: 'Super Supporter is a subscription, charged by Google Play until you cancel, which you can do at any time. The benefits last while you support the game, except the country outfits, which stay yours. The game may end one day, always with notice.',
       dark: 'Dark look', moving: 'Animations', toMenu: 'Back to the menu', journeyFullName: 'Octávio’s Journey', dailyNoteLong: 'You can play any day of this month, as often as you like: your best result is kept. Only your first try today counts for the ranking.',
       keepOn: 'Save progress to my account', keepNote: 'You can save your progress to your account: records, days in a row, doctor’s notes, outfits, hero mode, challenges, and Journey. If you change devices or uninstall the game, everything comes back when you sign in with the same Google account. Turn on the option below.',
       todayNote: 'Only the time you are actually playing counts, online or offline.',
-      test8: 'Play for at least 10 minutes a day, 14 days in a row, and after the launch you play with no ads for as long as the game exists. When you reach your 10 minutes for the day, the game itself shows the message "Day complete!".',
+      test9: 'During the test, everything is open', test10: 'You have every Super Supporter benefit, with nothing to buy: the Super Supporter and country outfits, a customized Octávio, a medal, and no ads. You will find the outfits in Menu > Prizes.',
+      test11: 'How to keep these benefits after the launch', test12: 'Link your Google account and choose a nickname to join the ranking. Without this, your days do not count.',
+      test8: 'Play for at least 10 minutes a day, 14 days in a row, counting from January 4. When you reach your 10 minutes for the day, the game shows the message "Day complete!". If you miss a day, the count starts over.',
+      test13: 'Complete the 14 days before the launch and you become a Super Supporter, free of charge, for as long as the game exists. See how many days you have in Menu > Prizes.',
       helloNote: 'With an account, you get the ranking and your progress back on another device. You can sign in later in Menu > Ranking. We do not keep your name or email.',
       googleNote: 'Used only to recognize you if you uninstall the game or change devices: your nickname, level, points, badges, and game progress (records, days in a row, outfits, challenges, and Journey) come back. We do not keep your name or email, and we have no access to your Gmail.',
       leave1: 'On all your devices, you will lose your nickname, level, points, friends, championships, and the copy of your progress saved in your account. This cannot be undone.',
       leave3: 'Your current game, records, outfits, day streak, challenges, and Journey stay on this device. After you leave, someone else can sign in with their own Google account.',
-      rank2: 'By joining, you agree that we store a code that represents your Google account, your nickname, your points, moves, and play time for each day, your level, and your game progress (records, days in a row, outfits, challenges, and Journey), and that players on your level see your nickname, your Octávio’s outfit, your badges, and your points. Other players can invite you by nickname; only those you accept as friends see your level. You can leave and delete everything whenever you like. The game works the same without the ranking.',
+      rank2: 'By joining, you agree that we store a code that represents your Google account, your nickname, your points, moves, and play time for each day, your level, and your game progress (records, days in a row, outfits, challenges, and Journey), and that players on your level see your nickname, your Octávio’s outfit and look, your badges, and your points. Other players can invite you by nickname; only those you accept as friends see your level. You can leave and delete everything whenever you like. The game works the same without the ranking.',
       
       
       clubT: 'Support the developer', 
       clubFair: 'Supporting gives no extra points: every line is worth the same for everyone.', 
-      clubIn: 'You are a Super Supporter. Thank you!', clubManage: 'Manage or cancel on Google Play', clubClose: 'Close',
+      clubIn: 'You are a Super Supporter. Thank you!', customWhere: 'To customize Octávio: tap the menu button, then Prizes, then “Customize Octávio”. Your outfits are there too.', clubManage: 'Manage or cancel on Google Play', clubClose: 'Close',
       
       
       board: 'Game board', menu: 'Menu', freeHint: 'Tap the line you want to clear', row: 'Horizontal', col: 'Vertical',
@@ -314,21 +346,21 @@
       help3: 'With 5 in a row, only the line clears. With 6, so do those of the same color touching it. With 7 or more, every one of that color clears.',
       hero: 'Hero mode', heroAlbum: 'Dangers beaten',
       consentT: 'Will you help improve the game?',
-      consent1: 'The statistics are only used to understand and improve the game: level, board, points, moves, playing time, and ads shown.',
-      consent2: 'They are anonymous. We do not collect your name, email, location, or any other personal information. They are only sent if you accept.',
+      consent1: 'The game can send statistics about how it is played: level, board, points, moves, playing time, and ads shown. They have a single purpose: study and analysis, to improve the game.',
+      consent2: 'They are only anonymous data. We do not collect your name, email, location, or any other personal information. They are only sent if you accept.',
       yes: 'Accept', no: 'Do not accept', consentNote: 'You can change this in the menu options.', more: 'Learn more',
       linesT: 'Want to see how lines work?', linesText: 'There are 6 short examples on the board. They show horizontal, vertical, and diagonal lines, and what clears with 5, 6, or 7 of the same color in a row.',
       linesYes: 'See examples', linesNo: 'Not now', linesNote: 'Your game is saved. You can see them later in Menu > More > How to play.',
-      offerT: 'Want one more color?', offerNote: 'If you stay, we will not ask again. You can turn this back on in the menu.',
+      offerT: 'Want one more color?', offerNote: 'We only ask once per game. You can change levels whenever you like with the level button, or turn this suggestion off in Menu > More > Options.',
       pickBoard: 'Choose a board', prizes: 'Prizes', ranking: 'Ranking', back: 'Back', todayLabel: 'Playing time today', 
       certs: 'Doctor’s notes', wardrobe: 'Octávio’s outfits', prizeT: 'You won a prize!', wearNow: 'Dress Octávio', keepPrize: 'Save for later',
-      leave: 'Leave and delete my data', leaveT: 'Delete your ranking account?', leave2: 'You will also lose your badges (★, ◆, or ♛).',
+      leave: 'Leave and delete my data', leaveT: 'Delete your ranking account?', leave2: 'You will also lose your badges.',
       leaveNo: 'Cancel', leaveYes: 'Yes, delete everything and leave',
       helloT: 'Welcome to Octalinha!',
-      test1: 'Thank you for taking part in the test! Your help matters a lot in getting the game ready for everyone.', test2: 'How to get the ★ founder star',
+      test1: 'Thank you for taking part in the test! Your help matters a lot in getting the game ready for everyone.', test2: 'How to get the thank-you heart',
       
-      test3: 'During the test, link your Google account and choose a nickname to join the ranking.', test4: 'Do not use "Leave and delete my data": you would lose your account and the star.',
-      test5: 'After the launch, update the game and play one game while connected to the Internet, with the same Google account.', test6: 'The star appears next to your nickname. Anyone who joins after the launch can no longer earn it.', test7: 'You are already in the ranking: step 1 is done.',
+      test3: 'During the test, link your Google account and choose a nickname to join the ranking. The heart appears next to it.', test4: 'Do not use "Leave and delete my data": you would lose your account, the days you have completed, and the heart.',
+      test5: 'After the launch, update the game and play one game while connected to the Internet, with the same Google account, to keep it.', test6: 'It is my way of thanking you. Anyone who joins after the launch can no longer earn it.', test7: 'You are already in the ranking: step 1 is done.',
       
       helloNo: 'Play without an account', helpMore: 'Full help, with pictures',
       sickT: 'Use a doctor’s note?', sickYes: 'Use it and keep my streak', sickNo: 'Do not use it and start over',
@@ -336,11 +368,11 @@
       
       google: 'Continue with Google', 
       otherAccount: 'Use another Google account', linkText: 'Link your Google account so you keep your nickname, level, and badges if you uninstall the game.', newsT: 'Notifications',
-      cupName: 'Name (optional)', nickKeep: 'Each nickname belongs to one player only. If you do not play for 4 weeks, even because you uninstalled the game, your nickname is deleted and someone else can use it. If you come back and it is already taken, you choose another one. Founders keep theirs.',
+      cupName: 'Name (optional)', nickKeep: 'Each nickname belongs to one player only. If you do not play for 4 weeks, even because you uninstalled the game, your nickname is deleted and someone else can use it. If you come back and it is already taken, you choose another one. Players with the thank-you heart keep theirs.',
       rank1: 'The points you score while connected to the Internet count for a ranking played in rounds, with 10 levels that open as more players join. Everyone starts on level 1. At the end of each round, the top players move up and the last ones move down. Level 10 is called OcTEN and has only 10 places.',
       nick: 'Choose your nickname', nickNote: '3 to 16 letters or numbers. Do not use your real name.',
       
-      join: 'Accept and join', rankNote: 'Each round you can move up or down one ranking level at most, and everyone starts again from zero. This is not the color level you pick in the game. ★ founder', rankNoteClub: ', ◆ Super Supporter', rankNoteFlag: '. Tap an Octávio to see him up close. Use the flag to report an offensive nickname.',
+      join: 'Accept and join', rankNote: 'Each round you can move up or down one ranking level at most, and everyone starts again from zero. This is not the color level you pick in the game. Heart: my thank-you to those who helped test the game', rankNoteClub: '. Medal: Super Supporter, from bronze to legend', rankNoteFlag: '. Tap an Octávio to see him up close. Use the flag to report an offensive nickname.',
       friends: 'Friends', friendsT: 'Friends and championships', friendNeed: 'Invite friends by nickname, see which level they are on, and play championships of your own. First you need a nickname, which you create when you join the ranking.',
       friendGo: 'Create my nickname', invitesT: 'Invitations for you', friendNone: 'You have no friends here yet. Ask for their nicknames and invite them.',
       cupsT: 'Championships', cupNote: 'Everyone in the same table, without levels. Everyone starts from zero when they join. You can be in two at a time: one you create and one you are invited to.', cupNew: 'New championship', cupCreate: 'Create',
@@ -369,8 +401,9 @@
   /** Mês e ano de um dia, e as iniciais dos dias da semana (0 = segunda). */
   const month = d => { const s = new Date(d + 'T12:00Z').toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' }); return s[0].toUpperCase() + s.slice(1); };
   const weekday = i => new Date(Date.UTC(2024, 0, 1 + i, 12)).toLocaleDateString(LOCALE[lang], { weekday: 'narrow', timeZone: 'UTC' });
+  const NAMES = { AB: 'Abkhazia' }; // países que o sistema não conhece
   /** Nome de uma roupa. O dos países vem do sistema; num muito antigo, fica o código. */
-  const outfit = id => { const code = id.startsWith('pais_') && id.slice(5).toUpperCase(); if (!code) return t('o_' + id); try { return new Intl.DisplayNames(LOCALE[lang], { type: 'region' }).of(code); } catch (e) { return code; } };
+  const outfit = id => { const code = id.startsWith('pais_') && id.slice(5).toUpperCase(); if (!code) return t('o_' + id); if (NAMES[code]) return NAMES[code]; try { return new Intl.DisplayNames(LOCALE[lang], { type: 'region' }).of(code); } catch (e) { return code; } };
   g.OL.i18n = { t, set, outfit, date, time, month, weekday, lang: () => lang, num: n => n.toLocaleString(LOCALE[lang]), /** Segundos em m:ss. */ clock: s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`,
     slogan: camp => (lang === 'en' && camp.sloganEn) || camp.slogan, video: camp => (lang === 'en' && camp.videoUrlEn) || camp.videoUrl };
 })(typeof window !== 'undefined' ? window : globalThis);
